@@ -1,0 +1,287 @@
+---
+import { SITE } from '../data/site';
+---
+
+<section id="features" class="editorial-divider mx-auto max-w-[1060px] scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28">
+  <h2 class="text-center text-balance text-[34px] font-medium leading-[1.1] tracking-[-0.035em] text-[var(--ink-primary)] sm:text-[42px]">
+    From open folder to commit.
+  </h2>
+
+  <div class="mt-16 space-y-20 sm:mt-20 sm:space-y-28">
+    <!-- Story 1: Fast native editor & infinite splits -->
+    <article class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="sky-story-frame pt-7 pl-7 sm:pt-9 sm:pl-9 lg:col-span-6">
+        <img
+          src="/images/sky-daylight.jpg"
+          alt=""
+          loading="lazy"
+          aria-hidden="true"
+          class="sky-layer-light pointer-events-none absolute inset-0 h-full w-full object-cover object-left"
+        />
+        <img
+          src="/images/sky-dusk.jpg"
+          alt=""
+          loading="lazy"
+          aria-hidden="true"
+          class="sky-layer-dark pointer-events-none absolute inset-0 h-full w-full object-cover object-left"
+        />
+        <div class="story-crop-window relative rounded-tl-[14px] p-4 font-mono text-[12px] leading-[1.7]">
+          <div class="mb-3 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5 text-[11px]">
+            <div class="flex items-center gap-2">
+              <span class="rounded-md bg-[var(--bg-pill)] px-2 py-0.5 font-medium text-[var(--ink-primary)]">ViewportTextView.swift</span>
+              <span class="text-[var(--ink-tertiary)]">PaneLayout.swift</span>
+            </div>
+            <span class="text-[10px] text-[var(--ink-tertiary)]">⌘D Split</span>
+          </div>
+          <div class="space-y-0.5">
+            <div><span class="mr-3 text-[var(--syn-gutter)]">1</span><span class="tok-kw">import</span> <span class="tok-type">AppKit</span></div>
+            <div><span class="mr-3 text-[var(--syn-gutter)]">2</span>&nbsp;</div>
+            <div><span class="mr-3 text-[var(--syn-gutter)]">3</span><span class="tok-cmt">/// Lays out only visible lines first for multi-MB files.</span></div>
+            <div><span class="mr-3 text-[var(--syn-gutter)]">4</span><span class="tok-decl">final class</span> <span class="tok-type">ViewportTextView</span>: <span class="tok-type">NSTextView</span> &#123;</div>
+            <div class="rounded bg-[var(--brand-blue-soft)]/70"><span class="mr-3 text-[var(--syn-gutter-active)]">5</span>  <span class="tok-kw">var</span> <span class="tok-var">carets</span>: [<span class="tok-type">Caret</span>] = [] <span class="inline-block h-3.5 w-[1.5px] bg-[var(--brand-blue)] align-middle"></span></div>
+            <div class="rounded bg-[var(--brand-blue-soft)]/70"><span class="mr-3 text-[var(--syn-gutter-active)]">6</span>  <span class="tok-kw">var</span> <span class="tok-var">indentGuides</span> = <span class="tok-kw">true</span> <span class="inline-block h-3.5 w-[1.5px] bg-[var(--brand-blue)] align-middle"></span></div>
+            <div><span class="mr-3 text-[var(--syn-gutter)]">7</span>  <span class="tok-kw">var</span> <span class="tok-var">editorConfig</span>: <span class="tok-type">EditorConfig</span>?</div>
+            <div><span class="mr-3 text-[var(--syn-gutter)]">8</span>&nbsp;</div>
+            <div><span class="mr-3 text-[var(--syn-gutter)]">9</span>  <span class="tok-decl">func</span> <span class="tok-fn">layoutVisibleRange</span>(_ <span class="tok-var">rect</span>: <span class="tok-type">CGRect</span>) &#123;</div>
+            <div><span class="mr-3 text-[var(--syn-gutter)]">10</span>    lineIndex.<span class="tok-fn">ensureLaidOut</span>(<span class="tok-var">in</span>: rect)</div>
+            <div><span class="mr-3 text-[var(--syn-gutter)]">11</span>  &#125;</div>
+            <div><span class="mr-3 text-[var(--syn-gutter)]">12</span>&#125;</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 lg:pl-4">
+        <h3 class="text-balance text-[30px] font-medium leading-[1.12] tracking-[-0.035em] text-[var(--ink-primary)] sm:text-[36px]">
+          Stay fast on<br />massive files.
+        </h3>
+        <p class="mt-4 max-w-md text-[15px] leading-[1.65] text-[var(--ink-secondary)] sm:text-[16px]">
+          Built directly on AppKit so visible lines lay out first — opening multi-megabyte files
+          without stalling. Split panes infinitely, drag tabs anywhere, edit with multiple cursors,
+          and pick Cursor, VS Code, or Xcode keybind presets.
+        </p>
+        <a
+          href="#shortcuts"
+          class="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink-primary)] hover:text-[var(--brand-blue)]"
+        >
+          <span>Explore shortcuts</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- Story 2: Source Control word diffs & hunk staging -->
+    <article class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="sky-story-frame pt-7 pl-7 sm:pt-9 sm:pl-9 lg:col-span-6">
+        <img
+          src="/images/sky-daylight.jpg"
+          alt=""
+          loading="lazy"
+          aria-hidden="true"
+          class="sky-layer-light pointer-events-none absolute inset-0 h-full w-full object-cover object-right"
+        />
+        <img
+          src="/images/sky-dusk.jpg"
+          alt=""
+          loading="lazy"
+          aria-hidden="true"
+          class="sky-layer-dark pointer-events-none absolute inset-0 h-full w-full object-cover object-right"
+        />
+        <div class="story-crop-window relative rounded-tl-[14px] p-4 font-mono text-[11.5px] leading-[1.7]">
+          <div class="mb-3 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="font-medium text-[var(--ink-primary)]">GlassSurface.swift</span>
+              <span class="text-[var(--syn-inserted)]">+4</span>
+              <span class="text-[var(--syn-deleted)]">-2</span>
+            </div>
+            <span class="rounded-md bg-[var(--brand-emerald-soft)] px-2 py-0.5 text-[10px] font-medium text-[var(--brand-emerald)]">
+              Stage Hunk
+            </span>
+          </div>
+          <div class="space-y-0.5">
+            <div class="text-[var(--syn-link)]">@@ -20,5 +20,7 @@ extension View &#123;</div>
+            <div class="rounded bg-[color-mix(in_oklab,var(--syn-deleted)_13%,transparent)] px-2 text-[var(--syn-deleted)]">
+              -  clipShape(shape).background(.ultraThinMaterial)
+            </div>
+            <div class="rounded bg-[color-mix(in_oklab,var(--syn-inserted)_13%,transparent)] px-2 text-[var(--syn-inserted)]">
+              +  if #available(macOS 26.0, *) &#123;
+            </div>
+            <div class="rounded bg-[color-mix(in_oklab,var(--syn-inserted)_13%,transparent)] px-2 text-[var(--syn-inserted)]">
+              +    let shape = ConcentricRectangle(corners: .concentric)
+            </div>
+            <div class="rounded bg-[color-mix(in_oklab,var(--syn-inserted)_13%,transparent)] px-2 text-[var(--syn-inserted)]">
+              +    clipShape(shape).glassEffect(.regular, in: shape)
+            </div>
+            <div class="rounded bg-[color-mix(in_oklab,var(--syn-inserted)_13%,transparent)] px-2 text-[var(--syn-inserted)]">
+              +  &#125;
+            </div>
+            <div class="mt-3 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2.5 text-[10.5px] text-[var(--ink-tertiary)]">
+              <span>Line Blame · Elone Hoo · main</span>
+              <span class="text-[var(--ink-secondary)]">⌃⇧G</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 lg:pl-4">
+        <h3 class="text-balance text-[30px] font-medium leading-[1.12] tracking-[-0.035em] text-[var(--ink-primary)] sm:text-[36px]">
+          Keep the good hunks.<br />Discard the rest.
+        </h3>
+        <p class="mt-4 max-w-md text-[15px] leading-[1.65] text-[var(--ink-secondary)] sm:text-[16px]">
+          Review changes in tree view with inline or side-by-side word diffs. Stage whole files or
+          single hunks, commit, amend, undo, switch branches, stash, resolve merge conflicts, and
+          inspect Line Blame without leaving your editor.
+        </p>
+        <button
+          type="button"
+          data-editor-tab-trigger="diff"
+          onclick="document.querySelector('[aria-label=\'Interactive Cursor workspace preview\']')?.scrollIntoView({ behavior: 'smooth', block: 'center' })"
+          class="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink-primary)] hover:text-[var(--brand-blue)]"
+        >
+          <span>Try interactive diff</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- Story 3: Live Previews & Native Media -->
+    <article class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="sky-story-frame pt-7 pl-7 sm:pt-9 sm:pl-9 lg:col-span-6">
+        <img
+          src="/images/sky-daylight.jpg"
+          alt=""
+          loading="lazy"
+          aria-hidden="true"
+          class="sky-layer-light pointer-events-none absolute inset-0 h-full w-full object-cover object-left"
+        />
+        <img
+          src="/images/sky-dusk.jpg"
+          alt=""
+          loading="lazy"
+          aria-hidden="true"
+          class="sky-layer-dark pointer-events-none absolute inset-0 h-full w-full object-cover object-left"
+        />
+        <div class="story-crop-window relative rounded-tl-[14px] p-4">
+          <div class="mb-3 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5 text-[11px]">
+            <div class="flex items-center gap-2 font-mono">
+              <span class="font-medium text-[var(--ink-primary)]">metrics.csv</span>
+              <span class="text-[var(--ink-tertiary)]">README.md</span>
+              <span class="text-[var(--ink-tertiary)]">demo.mp4</span>
+            </div>
+            <span class="rounded bg-[var(--brand-blue-soft)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--brand-blue)]">⇧⌘V Live</span>
+          </div>
+
+          <div class="overflow-hidden rounded-lg border border-[var(--border-subtle)] text-[11.5px]">
+            <div class="grid grid-cols-3 border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1.5 font-mono text-[10px] font-medium text-[var(--ink-tertiary)]">
+              <span>Format</span>
+              <span>Preview Mode</span>
+              <span>Engine</span>
+            </div>
+            <div class="divide-y divide-[var(--border-subtle)]">
+              <div class="grid grid-cols-3 px-3 py-2 text-[var(--ink-primary)]">
+                <span class="font-medium">Markdown</span>
+                <span class="text-[var(--ink-secondary)]">Split + Shiki</span>
+                <span class="font-mono text-[10.5px] text-[var(--syn-type)]">swift-cmark</span>
+              </div>
+              <div class="grid grid-cols-3 px-3 py-2 text-[var(--ink-primary)]">
+                <span class="font-medium">HTML</span>
+                <span class="text-[var(--ink-secondary)]">Live unsaved</span>
+                <span class="font-mono text-[10.5px] text-[var(--syn-keyword)]">WebKit</span>
+              </div>
+              <div class="grid grid-cols-3 px-3 py-2 text-[var(--ink-primary)]">
+                <span class="font-medium">CSV / TSV</span>
+                <span class="text-[var(--ink-secondary)]">Data table</span>
+                <span class="font-mono text-[10.5px] text-[var(--syn-function)]">Native</span>
+              </div>
+              <div class="grid grid-cols-3 px-3 py-2 text-[var(--ink-primary)]">
+                <span class="font-medium">PDF &amp; Media</span>
+                <span class="text-[var(--ink-secondary)]">GIF · WebP · MP4</span>
+                <span class="font-mono text-[10.5px] text-[var(--syn-variable)]">PDFKit / AV</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 lg:pl-4">
+        <h3 class="text-balance text-[30px] font-medium leading-[1.12] tracking-[-0.035em] text-[var(--ink-primary)] sm:text-[36px]">
+          Preview Markdown,<br />HTML &amp; media live.
+        </h3>
+        <p class="mt-4 max-w-md text-[15px] leading-[1.65] text-[var(--ink-secondary)] sm:text-[16px]">
+          Press <kbd class="kbd-cap">⇧⌘V</kbd> for instant side-by-side previews of Markdown with
+          Shiki code blocks, structured CSV/TSV tables, and live HTML including unsaved buffer
+          edits. Animated GIF, APNG, WebP, password-protected PDFs, and video open right in tabs.
+        </p>
+        <button
+          type="button"
+          data-editor-tab-trigger="markdown"
+          onclick="document.querySelector('[aria-label=\'Interactive Cursor workspace preview\']')?.scrollIntoView({ behavior: 'smooth', block: 'center' })"
+          class="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink-primary)] hover:text-[var(--brand-blue)]"
+        >
+          <span>See split preview</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- Story 4: Native macOS Integration & CLI -->
+    <article class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="sky-story-frame pt-7 pl-7 sm:pt-9 sm:pl-9 lg:col-span-6">
+        <img
+          src="/images/sky-daylight.jpg"
+          alt=""
+          loading="lazy"
+          aria-hidden="true"
+          class="sky-layer-light pointer-events-none absolute inset-0 h-full w-full object-cover object-right"
+        />
+        <img
+          src="/images/sky-dusk.jpg"
+          alt=""
+          loading="lazy"
+          aria-hidden="true"
+          class="sky-layer-dark pointer-events-none absolute inset-0 h-full w-full object-cover object-right"
+        />
+        <div class="story-crop-window relative rounded-tl-[14px] p-4 font-mono text-[12px] leading-[1.8]">
+          <div class="mb-3 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5 text-[11px]">
+            <span class="text-[var(--ink-secondary)]">Terminal — zsh</span>
+            <button
+              type="button"
+              data-copy-text="cursor ."
+              class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[10.5px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+            >
+              <span data-copy-label>Copy</span>
+            </button>
+          </div>
+          <div><span class="tok-cmt"># Open current folder from Terminal</span></div>
+          <div><span class="tok-fn">$</span> <span class="text-[var(--ink-primary)]">cursor .</span></div>
+          <div class="mt-2"><span class="tok-cmt"># Open a file inside its project workspace</span></div>
+          <div><span class="tok-fn">$</span> <span class="text-[var(--ink-primary)]">cursor Cursor/App/CursorApp.swift</span></div>
+          <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-3 font-sans text-[11px] text-[var(--ink-secondary)]">
+            <span class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-0.5">Finder Open With</span>
+            <span class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-0.5">Dock Drop</span>
+            <span class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-0.5">Sparkle Updates</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 lg:pl-4">
+        <h3 class="text-balance text-[30px] font-medium leading-[1.12] tracking-[-0.035em] text-[var(--ink-primary)] sm:text-[36px]">
+          Feels at home on<br />Apple silicon.
+        </h3>
+        <p class="mt-4 max-w-md text-[15px] leading-[1.65] text-[var(--ink-secondary)] sm:text-[16px]">
+          Use Finder’s Open With menu, drop folders onto the Dock icon, drag files or the proxy
+          folder icon out to Terminal, install the <code class="font-mono text-xs text-[var(--ink-primary)]">cursor</code> CLI
+          from Settings, and stay current via daily signed Sparkle updates.
+        </p>
+        <a
+          href={SITE.appcastUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink-primary)] hover:text-[var(--brand-blue)]"
+        >
+          <span>Inspect Sparkle feed</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>

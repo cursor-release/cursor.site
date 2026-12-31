@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
-import Footer from '../components/Footer.astro';
+import OpenFooter from '../components/OpenFooter.astro';
 import CommandPalette from '../components/CommandPalette.astro';
 import { fetchReleases, formatReleaseDate, SITE } from '../data/site';
 
@@ -15,51 +15,57 @@ const latestRelease = releases[0];
   canonicalPath="/releases"
   latestRelease={latestRelease}
 >
-  <Navbar latestRelease={latestRelease} currentPath="/releases" />
+  <div class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-x-0 -top-20 h-[440px] select-none" aria-hidden="true">
+      <img src="/images/sky-daylight.jpg" alt="" width="1920" height="1080" class="sky-layer-light h-full w-full object-cover object-top" />
+      <img src="/images/sky-dusk.jpg" alt="" width="1920" height="1080" class="sky-layer-dark h-full w-full object-cover object-top" />
+      <div class="sky-fade-overlay absolute inset-0"></div>
+    </div>
 
-  <main id="main-content" class="hero-atmosphere px-4 pt-14 pb-20 sm:px-6 sm:pt-20">
-    <div class="mx-auto max-w-4xl">
+    <Navbar latestRelease={latestRelease} currentPath="/releases" />
+
+    <main id="main-content" class="relative z-10 mx-auto max-w-4xl px-4 pt-14 pb-20 sm:px-6 sm:pt-20">
       <div class="max-w-2xl">
         <a
           href="/"
-          class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+          class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
         >
-          ← Back to Overview
+          ← Back to overview
         </a>
-        <h1 class="mt-4 text-3xl font-semibold tracking-[-0.035em] text-[var(--ink-primary)] sm:text-5xl">
+        <h1 class="mt-4 text-[36px] font-medium leading-[1.08] tracking-[-0.04em] text-[var(--ink-primary)] sm:text-[52px]">
           Releases &amp; Verification
         </h1>
-        <p class="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-          Every public Cursor release is built for Apple silicon (<code class="font-mono text-xs text-[var(--ink-primary)]">arm64</code>),
+        <p class="mt-3.5 text-[16px] leading-[1.6] text-[var(--ink-secondary)]">
+          Every public build is compiled for Apple silicon (<code class="font-mono text-xs text-[var(--ink-primary)]">arm64</code>),
           Developer ID signed, Apple notarized, and shipped with a SHA-256 checksum and signed
           Sparkle update feed.
         </p>
       </div>
 
-      <!-- Quick Verification & Auto-update Cards -->
-      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div class="glass-card rounded-2xl p-5">
-          <h2 class="text-sm font-semibold text-[var(--ink-primary)]">Install &amp; Verify</h2>
-          <ol class="mt-2.5 list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-[var(--ink-secondary)]">
-            <li>Download the latest DMG and matching <code class="font-mono">.dmg.sha256</code> file.</li>
+      <!-- Install & Auto-update Grid -->
+      <div class="mt-10 grid grid-cols-1 overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] sm:grid-cols-2">
+        <div class="border-b border-[var(--border-hairline)] p-5 sm:border-r sm:border-b-0">
+          <h2 class="text-[14px] font-medium text-[var(--ink-primary)]">Install &amp; Verify</h2>
+          <ol class="mt-2.5 list-decimal space-y-1.5 pl-4 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+            <li>Download the latest DMG and matching <code class="font-mono text-xs">.dmg.sha256</code> file.</li>
             <li>
-              Run <code class="font-mono text-[var(--ink-primary)]">shasum -a 256 -c {latestRelease.dmgName}.sha256</code> in Terminal.
+              Run <code class="font-mono text-xs text-[var(--ink-primary)]">shasum -a 256 -c {latestRelease.dmgName}.sha256</code>.
             </li>
             <li>Open the DMG and drag <strong>Cursor.app</strong> into <strong>Applications</strong>.</li>
           </ol>
         </div>
 
-        <div class="glass-card rounded-2xl p-5">
-          <h2 class="text-sm font-semibold text-[var(--ink-primary)]">Automatic Sparkle Updates</h2>
-          <p class="mt-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-            Cursor checks its signed Sparkle feed daily. Toggle automatic checks in
+        <div class="p-5">
+          <h2 class="text-[14px] font-medium text-[var(--ink-primary)]">Automatic Sparkle Updates</h2>
+          <p class="mt-2.5 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+            Cursor checks its signed Sparkle feed once a day. Toggle automatic updates in
             <strong>Settings › General</strong> or choose <strong>Cursor › Check for Updates…</strong>
           </p>
           <a
             href={SITE.appcastUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-3 inline-flex font-mono text-xs font-medium text-[var(--brand-blue)] hover:underline"
+            class="mt-3 inline-flex font-mono text-[12px] font-medium text-[var(--brand-blue)] hover:underline"
           >
             latest/download/appcast.xml →
           </a>
@@ -67,28 +73,28 @@ const latestRelease = releases[0];
       </div>
 
       <!-- Release Timeline -->
-      <div class="mt-10 space-y-4">
+      <div class="mt-10 divide-y divide-[var(--border-hairline)] rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
         {
           releases.map((release, index) => {
             const verifyCmd = `shasum -a 256 -c ${release.dmgName}.sha256`;
             return (
-              <article class="glass-card rounded-3xl p-6 sm:p-7">
+              <article class="p-6 sm:p-7">
                 <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                   <div>
                     <div class="flex flex-wrap items-center gap-2">
-                      <h2 class="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
+                      <h2 class="text-[20px] font-medium tracking-[-0.025em] text-[var(--ink-primary)]">
                         {release.name}
                       </h2>
                       {index === 0 && (
-                        <span class="rounded-full bg-[var(--brand-emerald-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--brand-emerald)]">
+                        <span class="rounded-full bg-[var(--brand-emerald-soft)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--brand-emerald)]">
                           Latest
                         </span>
                       )}
-                      <span class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-pill)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
+                      <span class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
                         {release.tag}
                       </span>
                     </div>
-                    <p class="mt-1.5 font-mono text-xs text-[var(--ink-tertiary)]">
+                    <p class="mt-1.5 font-mono text-[12px] text-[var(--ink-tertiary)]">
                       Published {formatReleaseDate(release.publishedAt)} · {release.dmgSizeLabel} · Apple silicon (macOS 15+)
                     </p>
                   </div>
@@ -97,31 +103,31 @@ const latestRelease = releases[0];
                     <a
                       href={release.dmgUrl}
                       class:list={[
-                        'inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-semibold',
-                        index === 0 ? 'btn-primary' : 'btn-glass',
+                        'inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-medium',
+                        index === 0 ? 'btn-primary' : 'btn-outline',
                       ]}
                     >
                       <span>Download DMG</span>
-                      <span class="font-mono opacity-80">{release.dmgSizeLabel}</span>
+                      <span class="font-mono text-[11px] opacity-85">{release.dmgSizeLabel}</span>
                     </a>
                     <a
                       href={release.sha256Url}
-                      class="btn-glass inline-flex h-10 items-center rounded-xl px-3 font-mono text-xs"
+                      class="btn-outline inline-flex h-9 items-center rounded-full px-3.5 font-mono text-[12px]"
                     >
                       .sha256
                     </a>
                   </div>
                 </div>
 
-                <p class="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                <p class="mt-4 text-[14px] leading-relaxed text-[var(--ink-secondary)]">
                   {release.notes}
                 </p>
 
-                <div class="mt-5 flex flex-col justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-editor-card)] p-3.5 sm:flex-row sm:items-center">
+                <div class="mt-5 flex flex-col justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3.5 sm:flex-row sm:items-center">
                   <div class="min-w-0">
-                    <div class="font-mono text-[11px] text-[var(--ink-primary)]">$ {verifyCmd}</div>
+                    <div class="font-mono text-[11.5px] text-[var(--ink-primary)]">$ {verifyCmd}</div>
                     {release.dmgSha256 && (
-                      <div class="mt-1 truncate font-mono text-[10px] text-[var(--ink-tertiary)]">
+                      <div class="mt-1 truncate font-mono text-[10.5px] text-[var(--ink-tertiary)]">
                         sha256:{release.dmgSha256}
                       </div>
                     )}
@@ -130,7 +136,7 @@ const latestRelease = releases[0];
                     <button
                       type="button"
                       data-copy-text={verifyCmd}
-                      class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-pill)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                      class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 font-mono text-[11px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                     >
                       <span data-copy-label>Copy</span>
                     </button>
@@ -138,7 +144,7 @@ const latestRelease = releases[0];
                       href={release.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-pill)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                      class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                     >
                       GitHub →
                     </a>
@@ -149,9 +155,9 @@ const latestRelease = releases[0];
           })
         }
       </div>
-    </div>
-  </main>
+    </main>
+  </div>
 
-  <Footer latestRelease={latestRelease} />
+  <OpenFooter latestRelease={latestRelease} showCta={false} />
   <CommandPalette latestRelease={latestRelease} />
 </BaseLayout>

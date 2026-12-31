@@ -11,88 +11,85 @@ const isHome = currentPath === '/';
 const navHref = (hash: string) => (isHome ? hash : `/${hash}`);
 ---
 
-<header class="sticky top-3 z-40 px-4 sm:px-6">
+<header class="relative z-30 w-full px-4 sm:px-8">
   <nav
     aria-label="Primary"
-    class="glass-nav mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-2xl px-3.5 sm:px-4"
+    class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 sm:h-[72px]"
   >
-    <a
-      href="/"
-      class="flex items-center gap-2.5 rounded-xl px-1.5 py-1 text-[var(--ink-primary)] no-underline"
-    >
-      <img
-        src="/images/cursor-logo.png"
-        alt=""
-        width="28"
-        height="28"
-        class="h-7 w-7 rounded-[7px]"
-      />
-      <span class="text-[15px] font-semibold tracking-[-0.02em]">{SITE.name}</span>
-      <span
-        class="hidden rounded-md border border-[var(--border-subtle)] bg-[var(--bg-pill)] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[var(--ink-secondary)] sm:inline-block"
+    <div class="flex items-center gap-6 sm:gap-8">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2.5 text-[var(--ink-primary)] no-underline"
       >
-        {latestRelease.tag}
-      </span>
-    </a>
+        <img
+          src="/images/cursor-logo.png"
+          alt=""
+          width="26"
+          height="26"
+          fetchpriority="high"
+          class="h-[26px] w-[26px] rounded-[6px]"
+        />
+        <span class="text-[16px] font-semibold tracking-[-0.025em]">{SITE.name}</span>
+      </a>
 
-    <div class="hidden items-center gap-1 md:flex">
-      <a
-        href={navHref('#features')}
-        class="rounded-lg px-3 py-1.5 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-pill)] hover:text-[var(--ink-primary)]"
-      >
-        Features
-      </a>
-      <a
-        href={navHref('#themes')}
-        class="rounded-lg px-3 py-1.5 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-pill)] hover:text-[var(--ink-primary)]"
-      >
-        Themes
-      </a>
-      <a
-        href={navHref('#lsp')}
-        class="rounded-lg px-3 py-1.5 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-pill)] hover:text-[var(--ink-primary)]"
-      >
-        LSP
-      </a>
-      <a
-        href={navHref('#shortcuts')}
-        class="rounded-lg px-3 py-1.5 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-pill)] hover:text-[var(--ink-primary)]"
-      >
-        Shortcuts
-      </a>
-      <a
-        href="/releases"
-        aria-current={currentPath === '/releases' ? 'page' : undefined}
-        class:list={[
-          'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors hover:bg-[var(--bg-pill)] hover:text-[var(--ink-primary)]',
-          currentPath === '/releases'
-            ? 'bg-[var(--bg-pill)] text-[var(--ink-primary)]'
-            : 'text-[var(--ink-secondary)]',
-        ]}
-      >
-        Releases
-      </a>
+      <div class="hidden items-center gap-5 md:flex">
+        <a
+          href={navHref('#features')}
+          class="text-[14px] font-normal text-[var(--ink-primary)]/80 transition-colors hover:text-[var(--ink-primary)]"
+        >
+          Features
+        </a>
+        <a
+          href={navHref('#lsp')}
+          class="text-[14px] font-normal text-[var(--ink-primary)]/80 transition-colors hover:text-[var(--ink-primary)]"
+        >
+          LSP
+        </a>
+        <a
+          href={navHref('#themes')}
+          class="text-[14px] font-normal text-[var(--ink-primary)]/80 transition-colors hover:text-[var(--ink-primary)]"
+        >
+          Themes
+        </a>
+        <a
+          href={navHref('#shortcuts')}
+          class="text-[14px] font-normal text-[var(--ink-primary)]/80 transition-colors hover:text-[var(--ink-primary)]"
+        >
+          Shortcuts
+        </a>
+        <a
+          href="/releases"
+          aria-current={currentPath === '/releases' ? 'page' : undefined}
+          class:list={[
+            'text-[14px] transition-colors hover:text-[var(--ink-primary)]',
+            currentPath === '/releases'
+              ? 'font-medium text-[var(--ink-primary)]'
+              : 'font-normal text-[var(--ink-primary)]/80',
+          ]}
+        >
+          Releases
+        </a>
+      </div>
     </div>
 
-    <div class="flex items-center gap-1.5 sm:gap-2">
+    <div class="flex items-center gap-2 sm:gap-2.5">
       <button
         type="button"
         data-open-palette
-        aria-label="Open Command Palette"
-        class="inline-flex h-9 w-9 items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-pill)] text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-pill-hover)] hover:text-[var(--ink-primary)] sm:w-auto sm:px-2.5"
+        aria-label="Open Quick Open palette"
+        class="inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-full text-[13px] font-medium text-[var(--ink-primary)]/80 transition-colors hover:bg-[var(--bg-pill)] hover:text-[var(--ink-primary)] sm:w-auto sm:px-3"
       >
         <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <circle cx="9" cy="9" r="5.5" />
           <path d="M13.5 13.5 17 17" stroke-linecap="round" />
         </svg>
-        <span class="hidden lg:inline">Quick Open</span>
-        <kbd class="hidden rounded border border-[var(--border-subtle)] bg-[var(--bg-surface-strong)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-primary)] sm:inline-block">⌘P</kbd>
+        <kbd class="hidden font-mono text-[11px] text-[var(--ink-secondary)] sm:inline">⌘P</kbd>
       </button>
 
       <button
         type="button"
         data-color-scheme-toggle
-        class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-pill)] text-[var(--ink-secondary)] hover:bg-[var(--bg-pill-hover)] hover:text-[var(--ink-primary)]"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink-primary)]/80 transition-colors hover:bg-[var(--bg-pill)] hover:text-[var(--ink-primary)]"
       >
         <span class="theme-icon-sun items-center justify-center">
           <span class="sr-only">Switch to light appearance</span>
@@ -111,12 +108,13 @@ const navHref = (hash: string) => (isHome ? hash : `/${hash}`);
 
       <a
         href={latestRelease.dmgUrl}
-        class="btn-primary inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold sm:text-sm"
+        class="btn-primary inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-medium sm:h-10 sm:px-5 sm:text-[14px]"
       >
-        <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M10 3.5v9m0 0 3.5-3.5M10 12.5 6.5 9M4 15.5h12" stroke-linecap="round" stroke-linejoin="round" />
+        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M14.94 10.58c-.02-1.93 1.58-2.86 1.65-2.9-.9-1.32-2.3-1.49-2.8-1.52-1.18-.12-2.32.7-2.92.7-.61 0-1.53-.68-2.52-.66-1.29.02-2.49.75-3.15 1.91-1.35 2.34-.34 5.8.96 7.69.64.93 1.4 1.96 2.4 1.93.96-.04 1.33-.62 2.49-.62 1.16 0 1.49.62 2.51.6 1.04-.02 1.7-.94 2.33-1.87.74-1.08 1.04-2.12 1.06-2.18-.02-.01-2.03-.78-2.01-3.08ZM13.02 4.9c.53-.65.89-1.54.79-2.43-.76.03-1.69.51-2.24 1.15-.49.57-.92 1.48-.8 2.35.85.07 1.72-.43 2.25-1.07Z" />
         </svg>
-        <span>Download</span>
+        <span class="hidden sm:inline">Download for macOS</span>
+        <span class="sm:hidden">Download</span>
       </a>
     </div>
   </nav>

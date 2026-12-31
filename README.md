@@ -2,13 +2,14 @@
 
 Official website for [Cursor](https://github.com/cursor-release/release) — a fast, native macOS code editor built with SwiftUI and AppKit.
 
-Built with **Astro 5**, **Tailwind CSS v4**, and self-hosted variable typography (`Inter` + `JetBrains Mono`), featuring:
+Built with **Astro 5**, **Tailwind CSS v4**, and self-hosted variable typography (`Geist` + `Geist Mono`), featuring:
 
-- **Interactive Liquid Glass workspace showcase** with real Swift, Markdown split preview, and Git diff views
+- **Full-bleed atmospheric sky & Liquid Glass hero** with seamless Light (daylight cumulus sky) and Dark (twilight obsidian) appearances
+- **Interactive macOS Cursor workspace** with live Swift (`sourcekit-lsp` hover), Liquid Glass (`GlassSurface.swift`), Markdown split preview (`⇧⌘V`), and Git diff (`⌃⇧G`) tabs
 - **Live 10 Adaptive Theme switcher** powered by Cursor's exact Light/Dark syntax token palettes (`SyntaxTheme.swift`)
 - **Offline Shiki language explorer** covering all 37 bundled languages + 65 bundled themes
 - **LSP Mode & Marketplace** catalog synced with Cursor's built-in servers and `lsp-marketplace.json`
-- **Searchable keyboard shortcuts** and a native `<dialog>` **`⌘P` Command Palette**
+- **Editorial story walkthroughs**, hairline architecture grid, searchable keyboard shortcuts, and a native `<dialog>` **`⌘P` Command Palette**
 - **Automatic GitHub Releases integration** (`cursor-release/release`) with SHA-256 checksums and Sparkle feed links
 
 ## Development
