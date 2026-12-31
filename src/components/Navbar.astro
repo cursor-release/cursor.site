@@ -2,13 +2,9 @@
 import { SITE, type ReleaseInfo } from '../data/site';
 
 interface Props {
-  latestRelease: ReleaseInfo;
+  latestRelease?: ReleaseInfo;
   currentPath?: string;
 }
-
-const { latestRelease, currentPath = '/' } = Astro.props;
-const isHome = currentPath === '/';
-const navHref = (hash: string) => (isHome ? hash : `/${hash}`);
 ---
 
 <header class="relative z-30 w-full px-4 sm:px-8">
@@ -16,106 +12,39 @@ const navHref = (hash: string) => (isHome ? hash : `/${hash}`);
     aria-label="Primary"
     class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 sm:h-[72px]"
   >
-    <div class="flex items-center gap-6 sm:gap-8">
-      <a
-        href="/"
-        class="inline-flex items-center gap-2.5 text-[var(--ink-primary)] no-underline"
-      >
-        <img
-          src="/images/cursor-logo.png"
-          alt=""
-          width="26"
-          height="26"
-          fetchpriority="high"
-          class="h-[26px] w-[26px] rounded-[6px]"
-        />
-        <span class="text-[16px] font-semibold tracking-[-0.025em]">{SITE.name}</span>
-      </a>
+    <a
+      href="/"
+      class="inline-flex items-center gap-2.5 text-[var(--ink-primary)] no-underline"
+    >
+      <img
+        src="/images/cursor-logo.png"
+        alt=""
+        width="26"
+        height="26"
+        fetchpriority="high"
+        class="h-[26px] w-[26px] rounded-[6px]"
+      />
+      <span class="text-[16px] font-semibold tracking-[-0.025em]">{SITE.name}</span>
+    </a>
 
-      <div class="hidden items-center gap-5 md:flex">
-        <a
-          href={navHref('#features')}
-          class="text-[14px] font-normal text-[var(--ink-primary)]/80 transition-colors hover:text-[var(--ink-primary)]"
-        >
-          Features
-        </a>
-        <a
-          href={navHref('#lsp')}
-          class="text-[14px] font-normal text-[var(--ink-primary)]/80 transition-colors hover:text-[var(--ink-primary)]"
-        >
-          LSP
-        </a>
-        <a
-          href={navHref('#themes')}
-          class="text-[14px] font-normal text-[var(--ink-primary)]/80 transition-colors hover:text-[var(--ink-primary)]"
-        >
-          Themes
-        </a>
-        <a
-          href={navHref('#shortcuts')}
-          class="text-[14px] font-normal text-[var(--ink-primary)]/80 transition-colors hover:text-[var(--ink-primary)]"
-        >
-          Shortcuts
-        </a>
-        <a
-          href="/releases"
-          aria-current={currentPath === '/releases' ? 'page' : undefined}
-          class:list={[
-            'text-[14px] transition-colors hover:text-[var(--ink-primary)]',
-            currentPath === '/releases'
-              ? 'font-medium text-[var(--ink-primary)]'
-              : 'font-normal text-[var(--ink-primary)]/80',
-          ]}
-        >
-          Releases
-        </a>
-      </div>
-    </div>
-
-    <div class="flex items-center gap-2 sm:gap-2.5">
-      <button
-        type="button"
-        data-open-palette
-        aria-label="Open Quick Open palette"
-        class="inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-full text-[13px] font-medium text-[var(--ink-primary)]/80 transition-colors hover:bg-[var(--bg-pill)] hover:text-[var(--ink-primary)] sm:w-auto sm:px-3"
-      >
-        <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="9" cy="9" r="5.5" />
-          <path d="M13.5 13.5 17 17" stroke-linecap="round" />
+    <button
+      type="button"
+      data-color-scheme-toggle
+      class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[var(--ink-primary)]/80 transition-colors hover:bg-[var(--bg-pill)] hover:text-[var(--ink-primary)]"
+    >
+      <span class="theme-icon-sun items-center justify-center">
+        <span class="sr-only">Switch to light appearance</span>
+        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <circle cx="10" cy="10" r="3.5" />
+          <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke-linecap="round" />
         </svg>
-        <kbd class="hidden font-mono text-[11px] text-[var(--ink-secondary)] sm:inline">⌘P</kbd>
-      </button>
-
-      <button
-        type="button"
-        data-color-scheme-toggle
-        class="inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink-primary)]/80 transition-colors hover:bg-[var(--bg-pill)] hover:text-[var(--ink-primary)]"
-      >
-        <span class="theme-icon-sun items-center justify-center">
-          <span class="sr-only">Switch to light appearance</span>
-          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-            <circle cx="10" cy="10" r="3.5" />
-            <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke-linecap="round" />
-          </svg>
-        </span>
-        <span class="theme-icon-moon items-center justify-center">
-          <span class="sr-only">Switch to dark appearance</span>
-          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-            <path d="M16.2 12.6A6.8 6.8 0 0 1 7.4 3.8a7 7 0 1 0 8.8 8.8Z" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </span>
-      </button>
-
-      <a
-        href={latestRelease.dmgUrl}
-        class="btn-primary inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-medium sm:h-10 sm:px-5 sm:text-[14px]"
-      >
-        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <path d="M14.94 10.58c-.02-1.93 1.58-2.86 1.65-2.9-.9-1.32-2.3-1.49-2.8-1.52-1.18-.12-2.32.7-2.92.7-.61 0-1.53-.68-2.52-.66-1.29.02-2.49.75-3.15 1.91-1.35 2.34-.34 5.8.96 7.69.64.93 1.4 1.96 2.4 1.93.96-.04 1.33-.62 2.49-.62 1.16 0 1.49.62 2.51.6 1.04-.02 1.7-.94 2.33-1.87.74-1.08 1.04-2.12 1.06-2.18-.02-.01-2.03-.78-2.01-3.08ZM13.02 4.9c.53-.65.89-1.54.79-2.43-.76.03-1.69.51-2.24 1.15-.49.57-.92 1.48-.8 2.35.85.07 1.72-.43 2.25-1.07Z" />
+      </span>
+      <span class="theme-icon-moon items-center justify-center">
+        <span class="sr-only">Switch to dark appearance</span>
+        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M16.2 12.6A6.8 6.8 0 0 1 7.4 3.8a7 7 0 1 0 8.8 8.8Z" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        <span class="hidden sm:inline">Download for macOS</span>
-        <span class="sm:hidden">Download</span>
-      </a>
-    </div>
+      </span>
+    </button>
   </nav>
 </header>
