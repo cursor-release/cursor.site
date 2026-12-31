@@ -1,0 +1,158 @@
+---
+import {
+  BUILTIN_LSP_SERVERS,
+  MARKETPLACE_LSP_SERVERS,
+  LANGUAGE_GROUPS,
+  TOTAL_LANGUAGE_COUNT,
+} from '../data/features';
+import { ADAPTIVE_THEMES, SHIKI_HIGHLIGHT_THEMES } from '../data/themes';
+import { SITE } from '../data/site';
+---
+
+<!-- Strip 1: Language Servers -->
+<section id="lsp" class="editorial-divider mx-auto max-w-4xl scroll-mt-20 px-4 py-20 text-center sm:px-6 sm:py-24">
+  <h2 class="text-balance text-[32px] font-medium leading-[1.12] tracking-[-0.035em] text-[var(--ink-primary)] sm:text-[40px]">
+    Connect your language server.
+  </h2>
+  <p class="mx-auto mt-3.5 max-w-[460px] text-[15px] leading-[1.6] text-[var(--ink-secondary)] sm:text-[16px]">
+    Built-in LSP Mode with hover docs, inline diagnostics, <kbd class="font-mono text-xs text-[var(--ink-primary)]">⌥</kbd>-click
+    definition, references, and rename preview.
+  </p>
+
+  <div class="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+    {
+      BUILTIN_LSP_SERVERS.map((server) => (
+        <div class="inline-flex items-center gap-2 text-[14px] font-medium text-[var(--ink-primary)]">
+          <span class="h-2 w-2 rounded-full bg-[var(--brand-blue)]/80" aria-hidden="true"></span>
+          <span>{server.name}</span>
+          <span class="font-mono text-[11px] font-normal text-[var(--ink-tertiary)]">
+            {server.binary}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+
+  <details class="group mt-7 text-center">
+    <summary class="inline-flex cursor-pointer list-none items-center justify-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-medium text-[var(--brand-blue)] hover:underline [&::-webkit-details-marker]:hidden">
+      <span>Browse LSP Marketplace ({MARKETPLACE_LSP_SERVERS.length} one-click packages)</span>
+      <svg class="h-3.5 w-3.5 transition-transform group-open:rotate-180" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="m4 6 4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </summary>
+
+    <div class="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-5 text-left sm:p-6">
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          MARKETPLACE_LSP_SERVERS.map((pkg) => (
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[13px] font-medium text-[var(--ink-primary)]">{pkg.name}</span>
+                <span class="font-mono text-[10px] text-[var(--ink-tertiary)]">
+                  {pkg.languages.map((l) => `.${l}`).join(' ')}
+                </span>
+              </div>
+              <div class="mt-1 truncate font-mono text-[11px] text-[var(--ink-secondary)]">
+                {pkg.packageName}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3.5 text-[12px] text-[var(--ink-secondary)]">
+        <span>Install from <strong>Settings › Language Servers › Marketplace</strong> or import a local JSON manifest.</span>
+        <a
+          href={SITE.lspSubmitUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-[var(--brand-blue)] hover:underline"
+        >
+          Submit a server →
+        </a>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- Strip 2: Offline Shiki Highlighting & 75 Themes -->
+<section id="themes" class="editorial-divider mx-auto max-w-4xl scroll-mt-20 px-4 py-20 text-center sm:px-6 sm:py-24">
+  <h2 class="text-balance text-[32px] font-medium leading-[1.12] tracking-[-0.035em] text-[var(--ink-primary)] sm:text-[40px]">
+    Highlight {TOTAL_LANGUAGE_COUNT} languages offline.
+  </h2>
+  <p class="mx-auto mt-3.5 max-w-[490px] text-[15px] leading-[1.6] text-[var(--ink-secondary)] sm:text-[16px]">
+    Incremental <a href={SITE.shikiSwiftUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--ink-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--brand-blue)]">ShikiSwift</a>
+    highlighting with 10 adaptive glass pairs and 65 bundled themes — zero Node.js runtime required.
+  </p>
+
+  <!-- 10 Adaptive Themes Swatch Strip -->
+  <div class="mt-9 flex flex-wrap items-center justify-center gap-2.5">
+    {
+      ADAPTIVE_THEMES.map((theme) => (
+        <span class="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--ink-primary)]">
+          <span class="flex items-center gap-0.5" aria-hidden="true">
+            <span class="h-2.5 w-2.5 rounded-full" style={`background:${theme.light.keyword}`}></span>
+            <span class="h-2.5 w-2.5 rounded-full" style={`background:${theme.light.type}`}></span>
+            <span class="h-2.5 w-2.5 rounded-full" style={`background:${theme.light.string}`}></span>
+          </span>
+          <span>{theme.name}</span>
+          {theme.isDefault && (
+            <span class="font-mono text-[10px] text-[var(--brand-emerald)]">default</span>
+          )}
+        </span>
+      ))
+    }
+  </div>
+
+  <details class="group mt-7 text-center">
+    <summary class="inline-flex cursor-pointer list-none items-center justify-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-medium text-[var(--brand-blue)] hover:underline [&::-webkit-details-marker]:hidden">
+      <span>Inspect all {TOTAL_LANGUAGE_COUNT} languages &amp; 65 bundled Shiki themes</span>
+      <svg class="h-3.5 w-3.5 transition-transform group-open:rotate-180" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="m4 6 4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </summary>
+
+    <div class="mt-6 space-y-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-5 text-left sm:p-6">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {
+          LANGUAGE_GROUPS.map((group) => (
+            <div>
+              <div class="text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--ink-tertiary)]">
+                {group.label}
+              </div>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                {group.languages.map((lang) => (
+                  <span class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-primary)]">
+                    {lang}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="border-t border-[var(--border-subtle)] pt-4">
+        <div class="flex items-center justify-between gap-2 text-[11px]">
+          <span class="font-medium uppercase tracking-[0.1em] text-[var(--ink-tertiary)]">
+            65 Bundled Shiki Themes (Offline)
+          </span>
+          <a href="https://shiki.style/themes" target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--brand-blue)] hover:underline">
+            shiki.style/themes →
+          </a>
+        </div>
+        <div class="mt-2.5 flex flex-wrap gap-1.5">
+          {
+            SHIKI_HIGHLIGHT_THEMES.map((name) => (
+              <span class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[11px] text-[var(--ink-secondary)]">
+                {name}
+              </span>
+            ))
+          }
+          <span class="rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-primary)]">
+            + 41 more offline
+          </span>
+        </div>
+      </div>
+    </div>
+  </details>
+</section>

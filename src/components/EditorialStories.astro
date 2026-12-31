@@ -1,0 +1,173 @@
+---
+import { SITE } from '../data/site';
+
+interface StoryItem {
+  titleLines: [string, string];
+  description: string;
+  ctaLabel: string;
+  ctaHref?: string;
+  ctaExternal?: boolean;
+  ctaShotTab?: string;
+  lightSrc: string;
+  darkSrc: string;
+  alt: string;
+  skyAlign: 'object-left' | 'object-right';
+  width: number;
+  height: number;
+}
+
+const stories: StoryItem[] = [
+  {
+    titleLines: ['Highlight 37 languages', 'completely offline.'],
+    description:
+      'Incremental TextMate highlighting powered by ShikiSwift renders Swift, TypeScript, Rust, Python, Vue, Svelte, CSS, Markdown, and Git diffs natively — shared across the editor, hovers, and previews with zero Node.js runtime.',
+    ctaLabel: 'Browse all 37 languages',
+    ctaHref: '#themes',
+    lightSrc: '/images/screenshots/shiki-grid-light.png',
+    darkSrc: '/images/screenshots/shiki-grid-dark.png',
+    alt: 'Real Cursor.app AppKit syntax rendering of Swift, Python, Rust, Vue, JSON, CSS, Markdown, and Git Diff in Vitesse',
+    skyAlign: 'object-left',
+    width: 1952,
+    height: 1458,
+  },
+  {
+    titleLines: ['Jump to any file', 'or workspace symbol.'],
+    description:
+      'Press ⌘P for Quick Open, ⌘T or # to search workspace symbols across unopened files, ⇧⌘P for the Command Palette, or ⌥⌘J to filter the file tree — all floating over translucent macOS Liquid Glass.',
+    ctaLabel: 'Explore keyboard shortcuts',
+    ctaHref: '#shortcuts',
+    lightSrc: '/images/screenshots/symbols-light.png',
+    darkSrc: '/images/screenshots/symbols-dark.png',
+    alt: 'Real Cursor.app frosted glass Workspace Symbol Search showing TypeScript interfaces, classes, enums, and functions',
+    skyAlign: 'object-right',
+    width: 1020,
+    height: 658,
+  },
+  {
+    titleLines: ['Built-in LSP Mode', 'and open Marketplace.'],
+    description:
+      'Native language server support for Swift, TypeScript, Rust, Python, C/C++, Objective-C, and Go with hover docs, inline diagnostics, ⌥-click go to definition, references, and rename preview — plus one-click installs for YAML, JSON, HTML, CSS, Dockerfile, and Bash.',
+    ctaLabel: 'Submit a language server',
+    ctaHref: SITE.lspSubmitUrl,
+    ctaExternal: true,
+    lightSrc: '/images/screenshots/lsp-light.png',
+    darkSrc: '/images/screenshots/lsp-dark.png',
+    alt: 'Real Cursor.app Settings Language Servers Marketplace showing TypeScript, Rust, Python, YAML, JSON, HTML, CSS, Dockerfile, Bash, and Swift',
+    skyAlign: 'object-left',
+    width: 830,
+    height: 706,
+  },
+  {
+    titleLines: ['10 adaptive themes', 'and 65 Shiki palettes.'],
+    description:
+      'Follow macOS Light and Dark appearances effortlessly with 10 tuned adaptive pairs (Vitesse default) or choose from 65 bundled offline Shiki themes, with independent editor and sidebar font controls.',
+    ctaLabel: 'See Swift workspace',
+    ctaShotTab: 'hero',
+    lightSrc: '/images/screenshots/themes-light.png',
+    darkSrc: '/images/screenshots/themes-dark.png',
+    alt: 'Real Cursor.app Settings Fonts & Colors window showing Greeting.swift preview and 10 adaptive themes including Vitesse, Catppuccin, and Tokyo Night',
+    skyAlign: 'object-right',
+    width: 830,
+    height: 706,
+  },
+  {
+    titleLines: ['Right at home on', 'Apple silicon.'],
+    description:
+      'Switch between translucent Liquid Glass and opaque cards, reopen projects and tabs where you left off, install the cursor CLI in one click, and stay current via signed daily Sparkle updates.',
+    ctaLabel: 'Inspect Sparkle feed',
+    ctaHref: SITE.appcastUrl,
+    ctaExternal: true,
+    lightSrc: '/images/screenshots/general-light.png',
+    darkSrc: '/images/screenshots/general-dark.png',
+    alt: 'Real Cursor.app Settings General pane showing Appearance System/Light/Dark, Liquid Glass toggle, and cursor CLI installation',
+    skyAlign: 'object-left',
+    width: 830,
+    height: 706,
+  },
+];
+---
+
+<section id="features" class="editorial-divider mx-auto max-w-[1060px] scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28">
+  <h2 class="text-center text-balance text-[34px] font-medium leading-[1.1] tracking-[-0.035em] text-[var(--ink-primary)] sm:text-[42px]">
+    From open folder to commit.
+  </h2>
+
+  <div class="mt-16 space-y-20 sm:mt-20 sm:space-y-28">
+    {
+      stories.map((story) => (
+        <article class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="sky-story-frame pt-6 pl-6 sm:pt-8 sm:pl-8 lg:col-span-6">
+            <img
+              src="/images/sky-daylight.jpg"
+              alt=""
+              loading="lazy"
+              aria-hidden="true"
+              class:list={[
+                'sky-layer-light pointer-events-none absolute inset-0 h-full w-full object-cover',
+                story.skyAlign,
+              ]}
+            />
+            <img
+              src="/images/sky-dusk.jpg"
+              alt=""
+              loading="lazy"
+              aria-hidden="true"
+              class:list={[
+                'sky-layer-dark pointer-events-none absolute inset-0 h-full w-full object-cover',
+                story.skyAlign,
+              ]}
+            />
+            <div class="story-crop-window relative overflow-hidden rounded-tl-[14px]">
+              <img
+                src={story.lightSrc}
+                alt={`${story.alt} (Light appearance)`}
+                width={story.width}
+                height={story.height}
+                loading="lazy"
+                class="sky-layer-light block h-auto w-full"
+              />
+              <img
+                src={story.darkSrc}
+                alt={`${story.alt} (Dark appearance)`}
+                width={story.width}
+                height={story.height}
+                loading="lazy"
+                class="sky-layer-dark block h-auto w-full"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 lg:pl-4">
+            <h3 class="text-balance text-[30px] font-medium leading-[1.12] tracking-[-0.035em] text-[var(--ink-primary)] sm:text-[36px]">
+              {story.titleLines[0]}<br />{story.titleLines[1]}
+            </h3>
+            <p class="mt-4 max-w-md text-[15px] leading-[1.65] text-[var(--ink-secondary)] sm:text-[16px]">
+              {story.description}
+            </p>
+            {story.ctaShotTab ? (
+              <button
+                type="button"
+                data-shot-trigger={story.ctaShotTab}
+                onclick="document.querySelector('[aria-label=\'Cursor app screenshots\']')?.scrollIntoView({ behavior: 'smooth', block: 'center' })"
+                class="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink-primary)] hover:text-[var(--brand-blue)]"
+              >
+                <span>{story.ctaLabel}</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            ) : (
+              <a
+                href={story.ctaHref}
+                target={story.ctaExternal ? '_blank' : undefined}
+                rel={story.ctaExternal ? 'noopener noreferrer' : undefined}
+                class="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink-primary)] hover:text-[var(--brand-blue)]"
+              >
+                <span>{story.ctaLabel}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

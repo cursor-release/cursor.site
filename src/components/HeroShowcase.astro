@@ -1,0 +1,214 @@
+---
+import type { ReleaseInfo } from '../data/site';
+
+interface Props {
+  latestRelease: ReleaseInfo;
+}
+
+const { latestRelease } = Astro.props;
+
+const shots = [
+  {
+    id: 'hero',
+    label: 'Swift Workspace',
+    caption: 'Router.swift — Vitesse adaptive theme, Catppuccin file tree, indent guides & minimap',
+    light: '/images/screenshots/hero-light.png',
+    dark: '/images/screenshots/hero-dark.png',
+    width: 1180,
+    height: 760,
+  },
+  {
+    id: 'glass',
+    label: 'Liquid Glass',
+    caption: 'GlassCard.swift — Native SwiftUI Liquid Glass code with Git Line Blame in the status bar',
+    light: '/images/screenshots/glass-light.png',
+    dark: '/images/screenshots/glass-dark.png',
+    width: 1180,
+    height: 760,
+  },
+  {
+    id: 'typescript',
+    label: 'TypeScript',
+    caption: 'client.ts — Offline ShikiSwift TypeScript highlighting with zero Node.js runtime',
+    light: '/images/screenshots/typescript-light.png',
+    dark: '/images/screenshots/typescript-dark.png',
+    width: 1180,
+    height: 760,
+  },
+  {
+    id: 'readme',
+    label: 'Markdown',
+    caption: 'README.md — Embedded Swift code-fence highlighting with instant ⇧⌘V split preview',
+    light: '/images/screenshots/readme-light.png',
+    dark: '/images/screenshots/readme-dark.png',
+    width: 1180,
+    height: 760,
+  },
+  {
+    id: 'symbols',
+    label: 'Symbol Search',
+    caption: '⌘T / # — Frosted glass Workspace Symbol Search across unopened files',
+    light: '/images/screenshots/symbols-light.png',
+    dark: '/images/screenshots/symbols-dark.png',
+    width: 1020,
+    height: 658,
+  },
+];
+---
+
+<section class="relative">
+  <!-- Centered Hero Copy (Athas typographic poise: Geist 500, -0.05em tracking, clean blue highlight) -->
+  <div class="relative z-10 mx-auto max-w-5xl px-4 pt-12 pb-10 text-center sm:px-6 sm:pt-18 sm:pb-14">
+    <h1
+      class="mx-auto max-w-5xl text-balance text-[42px] font-medium leading-[1.03] tracking-[-0.05em] text-[var(--ink-primary)] sm:text-[62px] lg:text-[72px]"
+    >
+      A native editor for <span class="text-[var(--brand-blue)]">macOS.</span>
+    </h1>
+
+    <p
+      class="mx-auto mt-5 max-w-[470px] text-balance text-[16px] leading-[1.55] text-[var(--ink-secondary)] sm:text-[17px]"
+    >
+      Open folders, jump across symbols, review Git diffs, and preview Markdown, HTML, CSV, and
+      media in one fast Liquid Glass workspace.
+    </p>
+
+    <div class="mt-7 flex flex-col items-center gap-3">
+      <a
+        href={latestRelease.dmgUrl}
+        class="btn-primary inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-medium sm:h-12 sm:px-7 sm:text-[15px]"
+      >
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M14.94 10.58c-.02-1.93 1.58-2.86 1.65-2.9-.9-1.32-2.3-1.49-2.8-1.52-1.18-.12-2.32.7-2.92.7-.61 0-1.53-.68-2.52-.66-1.29.02-2.49.75-3.15 1.91-1.35 2.34-.34 5.8.96 7.69.64.93 1.4 1.96 2.4 1.93.96-.04 1.33-.62 2.49-.62 1.16 0 1.49.62 2.51.6 1.04-.02 1.7-.94 2.33-1.87.74-1.08 1.04-2.12 1.06-2.18-.02-.01-2.03-.78-2.01-3.08ZM13.02 4.9c.53-.65.89-1.54.79-2.43-.76.03-1.69.51-2.24 1.15-.49.57-.92 1.48-.8 2.35.85.07 1.72-.43 2.25-1.07Z" />
+        </svg>
+        <span>Download for macOS</span>
+      </a>
+
+      <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[12px] text-[var(--ink-secondary)]">
+        <a href="/releases" class="font-medium text-[var(--ink-primary)] hover:text-[var(--brand-blue)]">
+          {latestRelease.name}
+        </a>
+        <span aria-hidden="true" class="opacity-45">·</span>
+        <span class="font-mono">{latestRelease.dmgSizeLabel}</span>
+        <span aria-hidden="true" class="opacity-45">·</span>
+        <span>Apple silicon · macOS 15+</span>
+        <span aria-hidden="true" class="hidden opacity-45 sm:inline">·</span>
+        <span class="hidden sm:inline">MIT License</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real Cursor.app Screenshot Showcase emerging directly over the sky horizon -->
+  <div
+    aria-label="Cursor app screenshots"
+    class="relative z-10 mx-auto max-w-[1060px] px-4 pb-8 sm:px-6 sm:pb-12"
+  >
+    <div class="macos-window overflow-hidden rounded-[14px] sm:rounded-[18px]">
+      {
+        shots.map((shot, idx) => (
+          <figure
+            id={`shot-panel-${shot.id}`}
+            role="tabpanel"
+            aria-labelledby={`shot-tab-${shot.id}`}
+            data-shot-panel={shot.id}
+            hidden={idx !== 0}
+            class="m-0"
+          >
+            <img
+              src={shot.light}
+              alt={`Cursor for macOS — ${shot.caption} (Light appearance)`}
+              width={shot.width}
+              height={shot.height}
+              fetchpriority={idx === 0 ? 'high' : 'low'}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              class="sky-layer-light block h-auto w-full"
+            />
+            <img
+              src={shot.dark}
+              alt={`Cursor for macOS — ${shot.caption} (Dark appearance)`}
+              width={shot.width}
+              height={shot.height}
+              fetchpriority={idx === 0 ? 'high' : 'low'}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              class="sky-layer-dark block h-auto w-full"
+            />
+          </figure>
+        ))
+      }
+    </div>
+
+    <!-- Clean Real-Screenshot View Switcher -->
+    <div class="mt-5 flex flex-col items-center gap-2.5">
+      <div
+        role="tablist"
+        aria-label="Switch Cursor screenshot view"
+        class="flex flex-wrap items-center justify-center gap-1.5"
+      >
+        {
+          shots.map((shot, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`shot-tab-${shot.id}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls={`shot-panel-${shot.id}`}
+              data-shot-trigger={shot.id}
+              data-caption={shot.caption}
+              class:list={[
+                'rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition-colors',
+                idx === 0
+                  ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--ink-inverted)]'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]',
+              ]}
+            >
+              {shot.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <p id="shot-active-caption" class="text-center text-[12px] text-[var(--ink-tertiary)]">
+        {shots[0].caption}
+      </p>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const captionEl = document.getElementById('shot-active-caption');
+
+    function selectShotTab(id) {
+      const targetPanel = document.querySelector(`[data-shot-panel="${id}"]`);
+      if (!targetPanel) return;
+
+      document.querySelectorAll('[data-shot-panel]').forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-shot-panel') !== id;
+      });
+
+      document.querySelectorAll('[data-shot-trigger]').forEach((btn) => {
+        const active = btn.getAttribute('data-shot-trigger') === id;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.classList.toggle('border-[var(--ink-primary)]', active);
+        btn.classList.toggle('bg-[var(--ink-primary)]', active);
+        btn.classList.toggle('text-[var(--ink-inverted)]', active);
+        btn.classList.toggle('border-[var(--border-subtle)]', !active);
+        btn.classList.toggle('bg-[var(--bg-elevated)]', !active);
+        btn.classList.toggle('text-[var(--ink-secondary)]', !active);
+        if (active && captionEl) {
+          captionEl.textContent = btn.getAttribute('data-caption') || '';
+        }
+      });
+    }
+
+    window.__selectShotTab = selectShotTab;
+
+    document.addEventListener('click', (event) => {
+      const el = event.target instanceof Element ? event.target : null;
+      const trigger = el?.closest('[data-shot-trigger]');
+      if (trigger) {
+        const id = trigger.getAttribute('data-shot-trigger');
+        if (id) selectShotTab(id);
+      }
+    });
+  })();
+</script>

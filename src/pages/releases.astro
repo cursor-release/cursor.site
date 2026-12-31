@@ -1,182 +1,163 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
-import RudusFooter from '../components/RudusFooter.astro';
+import OpenFooter from '../components/OpenFooter.astro';
 import CommandPalette from '../components/CommandPalette.astro';
 import { fetchReleases, formatReleaseDate, SITE } from '../data/site';
 
 const releases = await fetchReleases();
 const latestRelease = releases[0];
-const verifyCmd = `shasum -a 256 ${latestRelease.dmgName}`;
 ---
 
 <BaseLayout
-  title="Releases — Cursor for macOS"
-  description="Download signed and notarized Apple silicon releases of Cursor for macOS with SHA-256 checksums and Sparkle update feed."
+  title="Releases & Downloads — Cursor for macOS"
+  description="Download signed and notarized Apple silicon builds of Cursor for macOS 15+, verify SHA-256 checksums, and inspect the Sparkle appcast feed."
   canonicalPath="/releases"
   latestRelease={latestRelease}
 >
-  <Navbar latestRelease={latestRelease} currentPath="/releases" />
+  <div class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-x-0 -top-20 h-[440px] select-none" aria-hidden="true">
+      <img src="/images/sky-daylight.jpg" alt="" width="1920" height="1080" class="sky-layer-light h-full w-full object-cover object-top" />
+      <img src="/images/sky-dusk.jpg" alt="" width="1920" height="1080" class="sky-layer-dark h-full w-full object-cover object-top" />
+      <div class="sky-fade-overlay absolute inset-0"></div>
+    </div>
 
-  <main id="main-content" class="py-16 sm:py-24">
-    <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
-      <!-- Header -->
-      <div class="max-w-[680px]">
-        <p class="font-mono text-[11.5px] uppercase tracking-[0.08em] text-[var(--accent)]">
-          Releases & Integrity
-        </p>
-        <h1 class="mt-3 font-display text-[clamp(2.1rem,4.4vw,3.2rem)] font-medium leading-[1.08] tracking-[-0.032em] text-[#f5f4f0]">
-          Signed Apple silicon builds
+    <Navbar latestRelease={latestRelease} currentPath="/releases" />
+
+    <main id="main-content" class="relative z-10 mx-auto max-w-4xl px-4 pt-14 pb-20 sm:px-6 sm:pt-20">
+      <div class="max-w-2xl">
+        <a
+          href="/"
+          class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+        >
+          ← Back to overview
+        </a>
+        <h1 class="mt-4 text-[36px] font-medium leading-[1.08] tracking-[-0.04em] text-[var(--ink-primary)] sm:text-[52px]">
+          Releases &amp; Verification
         </h1>
-        <p class="mt-4 text-[15.5px] leading-[1.6] text-[var(--ink-secondary)]">
-          Every public Cursor DMG is Developer ID signed, notarized by Apple, and accompanied by a
-          SHA-256 digest and signed Sparkle <code class="font-mono text-[13px] text-[var(--ink-primary)]">appcast.xml</code> feed.
+        <p class="mt-3.5 text-[16px] leading-[1.6] text-[var(--ink-secondary)]">
+          Every public build is compiled for Apple silicon (<code class="font-mono text-xs text-[var(--ink-primary)]">arm64</code>),
+          Developer ID signed, Apple notarized, and shipped with a SHA-256 checksum and signed
+          Sparkle update feed.
         </p>
       </div>
 
-      <!-- Featured Latest Release Card -->
-      <section aria-labelledby="latest-heading" class="mt-12 border border-white/[0.1] bg-[#191817] p-7 sm:p-9">
-        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
-          <div>
-            <div class="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 font-mono text-[11px] text-[var(--accent)]">
-              <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-              <span>Latest Release</span>
-            </div>
-
-            <h2
-              id="latest-heading"
-              class="mt-4 font-display text-[28px] font-medium tracking-[-0.025em] text-[#f5f4f0] sm:text-[32px]"
-            >
-              {latestRelease.name}
-            </h2>
-            <p class="mt-1 font-mono text-[12px] text-[var(--ink-tertiary)]">
-              Tag {latestRelease.tag} · Published {formatReleaseDate(latestRelease.publishedAt)} ·{' '}
-              {latestRelease.dmgSizeLabel} · Apple silicon (arm64)
-            </p>
-            <p class="mt-4 max-w-[680px] text-[14.5px] leading-[1.65] text-[var(--ink-secondary)]">
-              {latestRelease.notes}
-            </p>
-          </div>
-
-          <div class="flex shrink-0 flex-wrap items-center gap-3">
-            <a href={latestRelease.dmgUrl} class="btn-bone">
-              Download {latestRelease.dmgName}
-            </a>
-            <a
-              href={latestRelease.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-outline"
-            >
-              GitHub Release ↗
-            </a>
-          </div>
+      <!-- Install & Auto-update Grid -->
+      <div class="mt-10 grid grid-cols-1 overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] sm:grid-cols-2">
+        <div class="border-b border-[var(--border-hairline)] p-5 sm:border-r sm:border-b-0">
+          <h2 class="text-[14px] font-medium text-[var(--ink-primary)]">Install &amp; Verify</h2>
+          <ol class="mt-2.5 list-decimal space-y-1.5 pl-4 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+            <li>Download the latest DMG and matching <code class="font-mono text-xs">.dmg.sha256</code> file.</li>
+            <li>
+              Run <code class="font-mono text-xs text-[var(--ink-primary)]">shasum -a 256 -c {latestRelease.dmgName}.sha256</code>.
+            </li>
+            <li>Open the DMG and drag <strong>Cursor.app</strong> into <strong>Applications</strong>.</li>
+          </ol>
         </div>
 
-        <!-- Checksum & Sparkle Verification Grid -->
-        <div class="mt-8 grid grid-cols-1 gap-4 border-t border-white/[0.07] pt-7 md:grid-cols-2">
-          <div class="border border-white/[0.07] bg-[#141312] p-4">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-tertiary)]">
-                SHA-256 Digest
-              </span>
-              <button
-                type="button"
-                data-copy-text={latestRelease.dmgSha256 || verifyCmd}
-                class="cursor-pointer font-mono text-[11px] text-[var(--accent)] hover:underline"
-              >
-                <span data-copy-label>Copy digest</span>
-              </button>
-            </div>
-            <p class="mt-2 break-all font-mono text-[12px] text-[var(--ink-primary)]">
-              {latestRelease.dmgSha256 || 'Available in .dmg.sha256 release asset'}
-            </p>
-            <div class="mt-3 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-2.5">
-              <code class="truncate font-mono text-[11.5px] text-[var(--ink-secondary)]">
-                {verifyCmd}
-              </code>
-              <button
-                type="button"
-                data-copy-text={verifyCmd}
-                class="shrink-0 cursor-pointer font-mono text-[11px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-              >
-                <span data-copy-label>Copy</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="border border-white/[0.07] bg-[#141312] p-4">
-            <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-tertiary)]">
-              Install & Auto-Update
-            </span>
-            <ol class="mt-2.5 space-y-1.5 text-[13px] leading-[1.55] text-[var(--ink-secondary)]">
-              <li>1. Mount <code class="font-mono text-[12px] text-[var(--ink-primary)]">{latestRelease.dmgName}</code> and drag Cursor to <code class="font-mono text-[12px] text-[var(--ink-primary)]">/Applications</code>.</li>
-              <li>2. Optional CLI: open <strong class="font-medium text-[var(--ink-primary)]">Settings › General</strong> and click <strong class="font-medium text-[var(--ink-primary)]">Install ‘cursor’ Command</strong>.</li>
-              <li>
-                3. Automatic updates via signed Sparkle feed:{' '}
-                <a
-                  href={SITE.appcastUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="font-mono text-[12px] text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-4"
-                >
-                  appcast.xml ↗
-                </a>
-              </li>
-            </ol>
-          </div>
+        <div class="p-5">
+          <h2 class="text-[14px] font-medium text-[var(--ink-primary)]">Automatic Sparkle Updates</h2>
+          <p class="mt-2.5 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+            Cursor checks its signed Sparkle feed once a day. Toggle automatic updates in
+            <strong>Settings › General</strong> or choose <strong>Cursor › Check for Updates…</strong>
+          </p>
+          <a
+            href={SITE.appcastUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-3 inline-flex font-mono text-[12px] font-medium text-[var(--brand-blue)] hover:underline"
+          >
+            latest/download/appcast.xml →
+          </a>
         </div>
-      </section>
+      </div>
 
-      <!-- Release History Table -->
-      <section aria-labelledby="archive-heading" class="mt-14">
-        <h2
-          id="archive-heading"
-          class="font-display text-[22px] font-medium tracking-[-0.02em] text-[#f5f4f0]"
-        >
-          Release Archive
-        </h2>
-
-        <div class="mt-4 divide-y divide-white/[0.07] border border-white/[0.08] bg-[#171615]">
-          {
-            releases.map((rel) => (
-              <article class="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-6">
-                <div>
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <h3 class="font-display text-[17px] font-medium text-[#f5f4f0]">{rel.name}</h3>
-                    <span class="rounded-[4px] border border-white/[0.09] bg-[#131211] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
-                      {rel.tag}
-                    </span>
-                    <span class="font-mono text-[11.5px] text-[var(--ink-tertiary)]">
-                      {formatReleaseDate(rel.publishedAt)} · {rel.dmgSizeLabel}
-                    </span>
+      <!-- Release Timeline -->
+      <div class="mt-10 divide-y divide-[var(--border-hairline)] rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+        {
+          releases.map((release, index) => {
+            const verifyCmd = `shasum -a 256 -c ${release.dmgName}.sha256`;
+            return (
+              <article class="p-6 sm:p-7">
+                <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h2 class="text-[20px] font-medium tracking-[-0.025em] text-[var(--ink-primary)]">
+                        {release.name}
+                      </h2>
+                      {index === 0 && (
+                        <span class="rounded-full bg-[var(--brand-emerald-soft)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--brand-emerald)]">
+                          Latest
+                        </span>
+                      )}
+                      <span class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
+                        {release.tag}
+                      </span>
+                    </div>
+                    <p class="mt-1.5 font-mono text-[12px] text-[var(--ink-tertiary)]">
+                      Published {formatReleaseDate(release.publishedAt)} · {release.dmgSizeLabel} · Apple silicon (macOS 15+)
+                    </p>
                   </div>
-                  <p class="mt-1.5 max-w-[700px] text-[13.5px] leading-[1.55] text-[var(--ink-secondary)]">
-                    {rel.notes}
-                  </p>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    <a
+                      href={release.dmgUrl}
+                      class:list={[
+                        'inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-medium',
+                        index === 0 ? 'btn-primary' : 'btn-outline',
+                      ]}
+                    >
+                      <span>Download DMG</span>
+                      <span class="font-mono text-[11px] opacity-85">{release.dmgSizeLabel}</span>
+                    </a>
+                    <a
+                      href={release.sha256Url}
+                      class="btn-outline inline-flex h-9 items-center rounded-full px-3.5 font-mono text-[12px]"
+                    >
+                      .sha256
+                    </a>
+                  </div>
                 </div>
 
-                <div class="flex shrink-0 items-center gap-2.5">
-                  <a href={rel.dmgUrl} class="btn-outline !py-1.5 !text-[13px]">
-                    DMG
-                  </a>
-                  <a
-                    href={rel.sha256Url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="rounded-[8px] border border-white/[0.08] px-3 py-1.5 font-mono text-[12px] text-[var(--ink-secondary)] transition-colors hover:border-white/[0.2] hover:text-[var(--ink-primary)]"
-                  >
-                    .sha256
-                  </a>
+                <p class="mt-4 text-[14px] leading-relaxed text-[var(--ink-secondary)]">
+                  {release.notes}
+                </p>
+
+                <div class="mt-5 flex flex-col justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3.5 sm:flex-row sm:items-center">
+                  <div class="min-w-0">
+                    <div class="font-mono text-[11.5px] text-[var(--ink-primary)]">$ {verifyCmd}</div>
+                    {release.dmgSha256 && (
+                      <div class="mt-1 truncate font-mono text-[10.5px] text-[var(--ink-tertiary)]">
+                        sha256:{release.dmgSha256}
+                      </div>
+                    )}
+                  </div>
+                  <div class="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      data-copy-text={verifyCmd}
+                      class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 font-mono text-[11px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                    >
+                      <span data-copy-label>Copy</span>
+                    </button>
+                    <a
+                      href={release.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                    >
+                      GitHub →
+                    </a>
+                  </div>
                 </div>
               </article>
-            ))
-          }
-        </div>
-      </section>
-    </div>
-  </main>
+            );
+          })
+        }
+      </div>
+    </main>
+  </div>
 
-  <RudusFooter latestRelease={latestRelease} />
+  <OpenFooter latestRelease={latestRelease} showCta={false} />
   <CommandPalette latestRelease={latestRelease} />
 </BaseLayout>
