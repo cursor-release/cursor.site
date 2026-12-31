@@ -1,0 +1,246 @@
+---
+import '../styles/global.css';
+import { SITE, type ReleaseInfo } from '../data/site';
+import { ADAPTIVE_THEMES } from '../data/themes';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  latestRelease: ReleaseInfo;
+}
+
+const {
+  title = 'Cursor — Native macOS Code Editor in Liquid Glass',
+  description = SITE.description,
+  canonicalPath = '/',
+  latestRelease,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const ogImageUrl = new URL('/images/cursor-icon-1024.png', SITE.url).toString();
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Cursor',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'macOS 15.0 or later (Apple silicon)',
+  softwareVersion: latestRelease.version,
+  fileSize: latestRelease.dmgSizeLabel,
+  downloadUrl: latestRelease.dmgUrl,
+  url: SITE.url,
+  description,
+  license: 'https://opensource.org/licenses/MIT',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+};
+
+const serializedThemes = JSON.stringify(ADAPTIVE_THEMES);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        var savedScheme = localStorage.getItem('color-scheme');
+        if (savedScheme === 'light' || savedScheme === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+        }
+      } catch (e) {}
+    </script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cursor for macOS" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body class="selection:bg-[var(--brand-blue-soft)] selection:text-[var(--ink-primary)]">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[var(--bg-surface-strong)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:shadow-lg"
+    >
+      Skip to content
+    </a>
+
+    <slot />
+
+    <script is:inline define:vars={{ serializedThemes }}>
+      (function () {
+        const themes = JSON.parse(serializedThemes);
+        const themeMap = new Map(themes.map((t) => [t.id, t]));
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function getSystemScheme() {
+          return darkMedia.matches ? 'dark' : 'light';
+        }
+
+        function getStoredScheme() {
+          try {
+            const v = localStorage.getItem('color-scheme');
+            return v === 'light' || v === 'dark' ? v : null;
+          } catch {
+            return null;
+          }
+        }
+
+        function applyColorScheme(value) {
+          if (!meta) return;
+          meta.content = value === 'light' || value === 'dark' ? value : 'light dark';
+        }
+
+        function toggleColorScheme() {
+          const stored = getStoredScheme();
+          const system = getSystemScheme();
+          const rendered = stored ?? system;
+          const target = rendered === 'dark' ? 'light' : 'dark';
+
+          try {
+            if (target === system) {
+              localStorage.removeItem('color-scheme');
+              applyColorScheme(null);
+            } else {
+              localStorage.setItem('color-scheme', target);
+              applyColorScheme(target);
+            }
+          } catch {
+            applyColorScheme(target);
+          }
+
+          window.dispatchEvent(
+            new CustomEvent('cursor:color-scheme-change', { detail: { scheme: target } })
+          );
+        }
+
+        window.addEventListener('storage', (event) => {
+          if (event.key === 'color-scheme') {
+            applyColorScheme(
+              event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : null
+            );
+          }
+        });
+
+        document.addEventListener('click', (event) => {
+          const target = event.target instanceof Element ? event.target : null;
+          if (!target) return;
+
+          if (target.closest('[data-color-scheme-toggle]')) {
+            toggleColorScheme();
+            return;
+          }
+
+          const copyBtn = target.closest('[data-copy-text]');
+          if (copyBtn instanceof HTMLElement) {
+            const text = copyBtn.dataset.copyText || '';
+            if (!text) return;
+            navigator.clipboard?.writeText(text).then(() => {
+              const label = copyBtn.querySelector('[data-copy-label]');
+              const original = label?.textContent || copyBtn.dataset.originalLabel || 'Copy';
+              copyBtn.dataset.originalLabel = original;
+              if (label) label.textContent = 'Copied';
+              copyBtn.setAttribute('data-copied', 'true');
+              window.setTimeout(() => {
+                if (label) label.textContent = original;
+                copyBtn.removeAttribute('data-copied');
+              }, 1600);
+            });
+          }
+        });
+
+        function applySyntaxTheme(themeId) {
+          const theme = themeMap.get(themeId) || themeMap.get('vitesse');
+          if (!theme) return;
+          const root = document.documentElement;
+          const roles = [
+            ['keyword', '--syn-keyword'],
+            ['declaration', '--syn-declaration'],
+            ['type', '--syn-type'],
+            ['string', '--syn-string'],
+            ['number', '--syn-number'],
+            ['comment', '--syn-comment'],
+            ['function', '--syn-function'],
+            ['variable', '--syn-variable'],
+            ['property', '--syn-property'],
+            ['link', '--syn-link'],
+            ['inserted', '--syn-inserted'],
+            ['deleted', '--syn-deleted'],
+            ['attribute', '--syn-attribute'],
+            ['preprocessor', '--syn-preprocessor'],
+          ];
+
+          for (const [key, cssVar] of roles) {
+            root.style.setProperty(cssVar, `light-dark(${theme.light[key]}, ${theme.dark[key]})`);
+          }
+
+          try {
+            localStorage.setItem('cursor-syntax-theme', theme.id);
+          } catch {}
+
+          document.querySelectorAll('[data-syntax-theme-btn]').forEach((btn) => {
+            const isActive = btn.getAttribute('data-syntax-theme-btn') === theme.id;
+            btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            btn.toggleAttribute('data-active', isActive);
+          });
+
+          document.querySelectorAll('[data-active-theme-name]').forEach((el) => {
+            el.textContent = theme.name;
+          });
+
+          document.querySelectorAll('[data-active-theme-pair]').forEach((el) => {
+            el.textContent = theme.pairLabel;
+          });
+
+          window.dispatchEvent(
+            new CustomEvent('cursor:syntax-theme-change', { detail: { theme } })
+          );
+        }
+
+        window.__cursorSite = {
+          toggleColorScheme,
+          setSyntaxTheme: applySyntaxTheme,
+          getSyntaxThemeIds: () => Array.from(themeMap.keys()),
+        };
+
+        try {
+          const savedSyntax = localStorage.getItem('cursor-syntax-theme');
+          if (savedSyntax && themeMap.has(savedSyntax)) {
+            applySyntaxTheme(savedSyntax);
+          }
+        } catch {}
+
+        document.addEventListener('click', (event) => {
+          const target = event.target instanceof Element ? event.target : null;
+          const btn = target?.closest('[data-syntax-theme-btn]');
+          if (btn) {
+            const id = btn.getAttribute('data-syntax-theme-btn');
+            if (id) applySyntaxTheme(id);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

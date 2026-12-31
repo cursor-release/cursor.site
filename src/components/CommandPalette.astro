@@ -1,0 +1,349 @@
+---
+import { ADAPTIVE_THEMES } from '../data/themes';
+import { SITE, type ReleaseInfo } from '../data/site';
+
+interface Props {
+  latestRelease: ReleaseInfo;
+}
+
+const { latestRelease } = Astro.props;
+
+interface PaletteCommand {
+  id: string;
+  label: string;
+  group: string;
+  hint: string;
+  action: string;
+  payload?: string;
+}
+
+const commands: PaletteCommand[] = [
+  {
+    id: 'download-dmg',
+    label: `Download ${latestRelease.dmgName} (${latestRelease.dmgSizeLabel})`,
+    group: 'Download',
+    hint: 'Apple silicon',
+    action: 'href',
+    payload: latestRelease.dmgUrl,
+  },
+  {
+    id: 'releases-page',
+    label: 'Open Releases & Checksums',
+    group: 'Navigation',
+    hint: '/releases',
+    action: 'href',
+    payload: '/releases',
+  },
+  {
+    id: 'toggle-scheme',
+    label: 'Toggle Light / Dark Appearance',
+    group: 'Appearance',
+    hint: 'System adaptive',
+    action: 'toggle-scheme',
+  },
+  {
+    id: 'tab-swift',
+    label: 'Preview CursorApp.swift (LSP Hover)',
+    group: 'Interactive Editor',
+    hint: 'Swift',
+    action: 'editor-tab',
+    payload: 'swift',
+  },
+  {
+    id: 'tab-glass',
+    label: 'Preview GlassSurface.swift (Liquid Glass)',
+    group: 'Interactive Editor',
+    hint: 'macOS 26+',
+    action: 'editor-tab',
+    payload: 'glass',
+  },
+  {
+    id: 'tab-markdown',
+    label: 'Preview README.md Side-by-Side',
+    group: 'Interactive Editor',
+    hint: '⇧⌘V',
+    action: 'editor-tab',
+    payload: 'markdown',
+  },
+  {
+    id: 'tab-diff',
+    label: 'Preview Git Source Control Word Diff',
+    group: 'Interactive Editor',
+    hint: '⌃⇧G',
+    action: 'editor-tab',
+    payload: 'diff',
+  },
+  {
+    id: 'nav-features',
+    label: 'Jump to Features',
+    group: 'Navigation',
+    hint: '#features',
+    action: 'href',
+    payload: '/#features',
+  },
+  {
+    id: 'nav-themes',
+    label: 'Jump to Themes & 37 Languages',
+    group: 'Navigation',
+    hint: '#themes',
+    action: 'href',
+    payload: '/#themes',
+  },
+  {
+    id: 'nav-lsp',
+    label: 'Jump to LSP Mode & Marketplace',
+    group: 'Navigation',
+    hint: '#lsp',
+    action: 'href',
+    payload: '/#lsp',
+  },
+  {
+    id: 'nav-shortcuts',
+    label: 'Jump to Keyboard Shortcuts',
+    group: 'Navigation',
+    hint: '#shortcuts',
+    action: 'href',
+    payload: '/#shortcuts',
+  },
+  {
+    id: 'copy-cli',
+    label: 'Copy CLI command: cursor .',
+    group: 'Actions',
+    hint: 'Clipboard',
+    action: 'copy',
+    payload: 'cursor .',
+  },
+  {
+    id: 'open-github',
+    label: 'Open GitHub Releases Repository',
+    group: 'External',
+    hint: 'cursor-release/release',
+    action: 'external',
+    payload: SITE.releasesUrl,
+  },
+  ...ADAPTIVE_THEMES.map((theme) => ({
+    id: `theme-${theme.id}`,
+    label: `Theme: ${theme.name}`,
+    group: 'Syntax Themes',
+    hint: theme.pairLabel,
+    action: 'syntax-theme',
+    payload: theme.id,
+  })),
+];
+---
+
+<dialog
+  id="command-palette"
+  closedby="any"
+  aria-labelledby="palette-title"
+  class="palette-dialog"
+>
+  <h1 id="palette-title" class="sr-only">Cursor Quick Open and Command Palette</h1>
+
+  <div class="flex items-center gap-2.5 border-b border-[var(--border-subtle)] px-4 py-3">
+    <svg class="h-4 w-4 shrink-0 text-[var(--ink-tertiary)]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <circle cx="9" cy="9" r="5.5" />
+      <path d="M13.5 13.5 17 17" stroke-linecap="round" />
+    </svg>
+    <input
+      id="palette-input"
+      type="search"
+      autofocus
+      placeholder="Type a command, section, or syntax theme…"
+      autocomplete="off"
+      aria-label="Filter commands"
+      class="w-full bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] focus:outline-none"
+    />
+    <form method="dialog">
+      <button
+        type="submit"
+        value="cancel"
+        aria-label="Close Command Palette"
+        class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-pill)] px-2 py-1 font-mono text-[11px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+      >
+        Esc
+      </button>
+    </form>
+  </div>
+
+  <div id="palette-list" class="max-h-[340px] overflow-y-auto p-2" role="listbox" aria-label="Commands">
+    {
+      commands.map((cmd, idx) => (
+        <button
+          type="button"
+          role="option"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-palette-item
+          data-action={cmd.action}
+          data-payload={cmd.payload || ''}
+          data-search={`${cmd.label} ${cmd.group} ${cmd.hint}`.toLowerCase()}
+          class:list={[
+            'flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors',
+            idx === 0
+              ? 'bg-[var(--brand-blue-soft)] text-[var(--ink-primary)]'
+              : 'text-[var(--ink-primary)] hover:bg-[var(--bg-pill)]',
+          ]}
+        >
+          <span class="min-w-0 truncate font-medium">{cmd.label}</span>
+          <span class="flex shrink-0 items-center gap-2 text-xs text-[var(--ink-tertiary)]">
+            <span class="hidden sm:inline">{cmd.group}</span>
+            <span class="rounded-md bg-[var(--bg-pill)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-secondary)]">
+              {cmd.hint}
+            </span>
+          </span>
+        </button>
+      ))
+    }
+    <p id="palette-empty" hidden class="px-3 py-6 text-center text-sm text-[var(--ink-secondary)]">
+      No matching commands.
+    </p>
+  </div>
+
+  <div
+    class="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]/70 px-4 py-2 text-[11px] text-[var(--ink-tertiary)]"
+  >
+    <div class="flex items-center gap-3">
+      <span><kbd class="font-mono text-[var(--ink-secondary)]">↑↓</kbd> Navigate</span>
+      <span><kbd class="font-mono text-[var(--ink-secondary)]">↵</kbd> Run</span>
+      <span><kbd class="font-mono text-[var(--ink-secondary)]">Esc</kbd> Close</span>
+    </div>
+    <span class="font-mono">Cursor Quick Open</span>
+  </div>
+</dialog>
+
+<script is:inline>
+  (function () {
+    const dialog = document.getElementById('command-palette');
+    const input = document.getElementById('palette-input');
+    const items = Array.from(document.querySelectorAll('[data-palette-item]'));
+    const emptyEl = document.getElementById('palette-empty');
+
+    if (!(dialog instanceof HTMLDialogElement) || !(input instanceof HTMLInputElement)) return;
+
+    let activeIndex = 0;
+
+    function getVisibleItems() {
+      return items.filter((item) => !item.hidden);
+    }
+
+    function syncHighlight() {
+      const visible = getVisibleItems();
+      if (activeIndex >= visible.length) activeIndex = Math.max(0, visible.length - 1);
+      if (activeIndex < 0) activeIndex = 0;
+
+      items.forEach((item) => {
+        const isCurrent = visible[activeIndex] === item;
+        item.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        item.classList.toggle('bg-[var(--brand-blue-soft)]', isCurrent);
+      });
+
+      visible[activeIndex]?.scrollIntoView({ block: 'nearest' });
+    }
+
+    function filterItems() {
+      const q = input.value.trim().toLowerCase();
+      let count = 0;
+      items.forEach((item) => {
+        const hay = item.getAttribute('data-search') || '';
+        const match = !q || hay.includes(q);
+        item.hidden = !match;
+        if (match) count += 1;
+      });
+      if (emptyEl) emptyEl.hidden = count > 0;
+      activeIndex = 0;
+      syncHighlight();
+    }
+
+    function openPalette() {
+      if (dialog.open) return;
+      input.value = '';
+      filterItems();
+      dialog.showModal();
+      input.focus();
+    }
+
+    function runItem(item) {
+      const action = item.getAttribute('data-action');
+      const payload = item.getAttribute('data-payload') || '';
+      dialog.close('selected');
+
+      if (action === 'toggle-scheme') {
+        window.__cursorSite?.toggleColorScheme?.();
+      } else if (action === 'syntax-theme') {
+        window.__cursorSite?.setSyntaxTheme?.(payload);
+        const editor = document.querySelector('[aria-label="Interactive Cursor workspace preview"]');
+        editor?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (action === 'editor-tab') {
+        window.__selectEditorTab?.(payload);
+        const editor = document.querySelector('[aria-label="Interactive Cursor workspace preview"]');
+        editor?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (action === 'copy') {
+        navigator.clipboard?.writeText(payload);
+      } else if (action === 'external') {
+        window.open(payload, '_blank', 'noopener,noreferrer');
+      } else if (action === 'href') {
+        window.location.href = payload;
+      }
+    }
+
+    dialog.addEventListener('close', () => {
+      dialog.returnValue = '';
+    });
+
+    // Progressive light-dismiss fallback when closedby="any" is unsupported (e.g., Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutside(e);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e)) dialog.close();
+      });
+    }
+
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest('[data-open-palette]')) {
+        openPalette();
+      }
+    });
+
+    items.forEach((item) => {
+      item.addEventListener('click', () => runItem(item));
+    });
+
+    input.addEventListener('input', filterItems);
+
+    input.addEventListener('keydown', (event) => {
+      const visible = getVisibleItems();
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        activeIndex = visible.length ? (activeIndex + 1) % visible.length : 0;
+        syncHighlight();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        activeIndex = visible.length ? (activeIndex - 1 + visible.length) % visible.length : 0;
+        syncHighlight();
+      } else if (event.key === 'Enter' && visible[activeIndex]) {
+        event.preventDefault();
+        runItem(visible[activeIndex]);
+      }
+    });
+
+    window.addEventListener('keydown', (event) => {
+      const key = event.key.toLowerCase();
+      if ((event.metaKey || event.ctrlKey) && (key === 'k' || key === 'p')) {
+        event.preventDefault();
+        if (dialog.open) {
+          dialog.close();
+        } else {
+          openPalette();
+        }
+      }
+    });
+  })();
+</script>

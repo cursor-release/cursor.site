@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import { fetchReleases, formatReleaseDate, SITE } from '../data/site';
+
+const releases = await fetchReleases();
+const latestRelease = releases[0];
+---
+
+<BaseLayout
+  title="Releases & Downloads — Cursor for macOS"
+  description="Download signed and notarized Apple silicon builds of Cursor for macOS 15+, verify SHA-256 checksums, and inspect the Sparkle appcast feed."
+  canonicalPath="/releases"
+  latestRelease={latestRelease}
+>
+  <Navbar latestRelease={latestRelease} currentPath="/releases" />
+
+  <main id="main-content" class="hero-atmosphere px-4 pt-14 pb-20 sm:px-6 sm:pt-20">
+    <div class="mx-auto max-w-4xl">
+      <div class="max-w-2xl">
+        <a
+          href="/"
+          class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+        >
+          ← Back to Overview
+        </a>
+        <h1 class="mt-4 text-3xl font-semibold tracking-[-0.035em] text-[var(--ink-primary)] sm:text-5xl">
+          Releases &amp; Verification
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
+          Every public Cursor release is built for Apple silicon (<code class="font-mono text-xs text-[var(--ink-primary)]">arm64</code>),
+          Developer ID signed, Apple notarized, and shipped with a SHA-256 checksum and signed
+          Sparkle update feed.
+        </p>
+      </div>
+
+      <!-- Quick Verification & Auto-update Cards -->
+      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div class="glass-card rounded-2xl p-5">
+          <h2 class="text-sm font-semibold text-[var(--ink-primary)]">Install &amp; Verify</h2>
+          <ol class="mt-2.5 list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            <li>Download the latest DMG and matching <code class="font-mono">.dmg.sha256</code> file.</li>
+            <li>
+              Run <code class="font-mono text-[var(--ink-primary)]">shasum -a 256 -c {latestRelease.dmgName}.sha256</code> in Terminal.
+            </li>
+            <li>Open the DMG and drag <strong>Cursor.app</strong> into <strong>Applications</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <h2 class="text-sm font-semibold text-[var(--ink-primary)]">Automatic Sparkle Updates</h2>
+          <p class="mt-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            Cursor checks its signed Sparkle feed daily. Toggle automatic checks in
+            <strong>Settings › General</strong> or choose <strong>Cursor › Check for Updates…</strong>
+          </p>
+          <a
+            href={SITE.appcastUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-3 inline-flex font-mono text-xs font-medium text-[var(--brand-blue)] hover:underline"
+          >
+            latest/download/appcast.xml →
+          </a>
+        </div>
+      </div>
+
+      <!-- Release Timeline -->
+      <div class="mt-10 space-y-4">
+        {
+          releases.map((release, index) => {
+            const verifyCmd = `shasum -a 256 -c ${release.dmgName}.sha256`;
+            return (
+              <article class="glass-card rounded-3xl p-6 sm:p-7">
+                <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h2 class="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
+                        {release.name}
+                      </h2>
+                      {index === 0 && (
+                        <span class="rounded-full bg-[var(--brand-emerald-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--brand-emerald)]">
+                          Latest
+                        </span>
+                      )}
+                      <span class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-pill)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
+                        {release.tag}
+                      </span>
+                    </div>
+                    <p class="mt-1.5 font-mono text-xs text-[var(--ink-tertiary)]">
+                      Published {formatReleaseDate(release.publishedAt)} · {release.dmgSizeLabel} · Apple silicon (macOS 15+)
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    <a
+                      href={release.dmgUrl}
+                      class:list={[
+                        'inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-semibold',
+                        index === 0 ? 'btn-primary' : 'btn-glass',
+                      ]}
+                    >
+                      <span>Download DMG</span>
+                      <span class="font-mono opacity-80">{release.dmgSizeLabel}</span>
+                    </a>
+                    <a
+                      href={release.sha256Url}
+                      class="btn-glass inline-flex h-10 items-center rounded-xl px-3 font-mono text-xs"
+                    >
+                      .sha256
+                    </a>
+                  </div>
+                </div>
+
+                <p class="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {release.notes}
+                </p>
+
+                <div class="mt-5 flex flex-col justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-editor-card)] p-3.5 sm:flex-row sm:items-center">
+                  <div class="min-w-0">
+                    <div class="font-mono text-[11px] text-[var(--ink-primary)]">$ {verifyCmd}</div>
+                    {release.dmgSha256 && (
+                      <div class="mt-1 truncate font-mono text-[10px] text-[var(--ink-tertiary)]">
+                        sha256:{release.dmgSha256}
+                      </div>
+                    )}
+                  </div>
+                  <div class="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      data-copy-text={verifyCmd}
+                      class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-pill)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                    >
+                      <span data-copy-label>Copy</span>
+                    </button>
+                    <a
+                      href={release.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-pill)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                    >
+                      GitHub →
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </main>
+
+  <Footer latestRelease={latestRelease} />
+  <CommandPalette latestRelease={latestRelease} />
+</BaseLayout>

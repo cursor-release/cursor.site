@@ -1,0 +1,659 @@
+---
+import { ADAPTIVE_THEMES } from '../data/themes';
+---
+
+<section aria-label="Interactive Cursor workspace preview" class="px-4 pb-10 sm:px-6 sm:pb-16">
+  <div class="mx-auto max-w-6xl">
+    <!-- Outer Liquid Glass wallpaper frame -->
+    <div class="glass-wallpaper rounded-[28px] p-2.5 shadow-2xl sm:p-5 lg:p-6">
+      <!-- macOS Window Shell -->
+      <div class="editor-shell overflow-hidden rounded-[20px]">
+        <!-- Window Titlebar -->
+        <div
+          class="flex h-11 items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-3.5"
+        >
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2" aria-hidden="true">
+              <span class="h-3 w-3 rounded-full bg-[#ff5f57] ring-1 ring-black/15"></span>
+              <span class="h-3 w-3 rounded-full bg-[#febc2e] ring-1 ring-black/15"></span>
+              <span class="h-3 w-3 rounded-full bg-[#28c840] ring-1 ring-black/15"></span>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-[var(--ink-primary)]">
+              <span>Cursor</span>
+              <span class="hidden rounded-md bg-[var(--bg-pill)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--ink-secondary)] sm:inline">
+                main
+              </span>
+            </div>
+          </div>
+
+          <!-- Center Quick Open pill inside window -->
+          <button
+            type="button"
+            data-open-palette
+            class="hidden h-7 items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-editor-card)] px-3 text-[11px] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] md:inline-flex"
+          >
+            <svg class="h-3 w-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.5" />
+              <path d="M13.5 13.5 17 17" stroke-linecap="round" />
+            </svg>
+            <span>Jump to file, symbol, or command…</span>
+            <kbd class="font-mono text-[10px] text-[var(--ink-tertiary)]">⌘P</kbd>
+          </button>
+
+          <div class="flex items-center gap-2 text-[11px]">
+            <span class="hidden items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-editor-card)] px-2 py-1 font-mono text-[10px] text-[var(--ink-secondary)] sm:inline-flex">
+              <span class="h-2 w-2 rounded-full bg-[var(--syn-keyword)]"></span>
+              <span data-active-theme-name>Vitesse</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Workspace Body -->
+        <div class="grid min-h-[430px] grid-cols-1 md:grid-cols-12">
+          <!-- File Tree Sidebar -->
+          <aside
+            aria-label="Project file explorer"
+            class="hidden flex-col justify-between border-r border-[var(--border-subtle)] p-2.5 md:col-span-3 md:flex"
+          >
+            <div>
+              <div class="mb-2 flex items-center justify-between px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--ink-tertiary)]">
+                <span>Explorer</span>
+                <span class="font-mono normal-case tracking-normal">cursor</span>
+              </div>
+
+              <ul class="space-y-0.5 text-[12px]" data-tree-list>
+                <li data-tree-item="cursor app">
+                  <div class="flex items-center gap-1.5 rounded-lg px-2 py-1 font-medium text-[var(--ink-secondary)]">
+                    <span class="text-[10px] text-[var(--ink-tertiary)]">▾</span>
+                    <span class="text-[var(--brand-blue)]">▣</span>
+                    <span>Cursor</span>
+                  </div>
+                </li>
+                <li data-tree-item="cursorapp.swift swift app">
+                  <button
+                    type="button"
+                    data-editor-tab-trigger="swift"
+                    aria-pressed="true"
+                    class="flex w-full items-center justify-between rounded-lg bg-[var(--bg-pill-hover)] py-1.5 pr-2 pl-6 text-left font-medium text-[var(--ink-primary)]"
+                  >
+                    <span class="flex items-center gap-1.5 truncate">
+                      <span class="h-2 w-2 shrink-0 rounded-full bg-[#f05138]"></span>
+                      <span class="truncate">CursorApp.swift</span>
+                    </span>
+                    <span class="font-mono text-[10px] text-[var(--syn-type)]">LSP</span>
+                  </button>
+                </li>
+                <li data-tree-item="glasssurface.swift liquid glass swift support">
+                  <button
+                    type="button"
+                    data-editor-tab-trigger="glass"
+                    aria-pressed="false"
+                    class="flex w-full items-center justify-between rounded-lg py-1.5 pr-2 pl-6 text-left text-[var(--ink-secondary)] hover:bg-[var(--bg-pill)] hover:text-[var(--ink-primary)]"
+                  >
+                    <span class="flex items-center gap-1.5 truncate">
+                      <span class="h-2 w-2 shrink-0 rounded-full bg-[#f05138]"></span>
+                      <span class="truncate">GlassSurface.swift</span>
+                    </span>
+                    <span class="font-mono text-[10px] text-[var(--syn-variable)]">M</span>
+                  </button>
+                </li>
+                <li data-tree-item="readme.md markdown preview docs">
+                  <button
+                    type="button"
+                    data-editor-tab-trigger="markdown"
+                    aria-pressed="false"
+                    class="flex w-full items-center justify-between rounded-lg py-1.5 pr-2 pl-6 text-left text-[var(--ink-secondary)] hover:bg-[var(--bg-pill)] hover:text-[var(--ink-primary)]"
+                  >
+                    <span class="flex items-center gap-1.5 truncate">
+                      <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--brand-blue)]"></span>
+                      <span class="truncate">README.md</span>
+                    </span>
+                    <span class="font-mono text-[10px] text-[var(--ink-tertiary)]">⇧⌘V</span>
+                  </button>
+                </li>
+                <li data-tree-item="git diff source control blame">
+                  <button
+                    type="button"
+                    data-editor-tab-trigger="diff"
+                    aria-pressed="false"
+                    class="flex w-full items-center justify-between rounded-lg py-1.5 pr-2 pl-6 text-left text-[var(--ink-secondary)] hover:bg-[var(--bg-pill)] hover:text-[var(--ink-primary)]"
+                  >
+                    <span class="flex items-center gap-1.5 truncate">
+                      <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--brand-emerald)]"></span>
+                      <span class="truncate">Git Changes</span>
+                    </span>
+                    <span class="rounded bg-[var(--brand-emerald-soft)] px-1 font-mono text-[10px] font-semibold text-[var(--brand-emerald)]">2</span>
+                  </button>
+                </li>
+                <li data-tree-item=".build ignored gitignore" class="px-2 py-1 pl-6 text-[var(--ink-tertiary)] opacity-55">
+                  <span class="flex items-center gap-1.5">
+                    <span class="text-[10px]">▸</span>
+                    <span class="font-mono text-[11px]">.build</span>
+                    <span class="ml-auto text-[9px]">ignored</span>
+                  </span>
+                </li>
+                <li data-tree-item=".editorconfig config" class="px-2 py-1 pl-6 text-[var(--ink-tertiary)]">
+                  <span class="flex items-center gap-1.5">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[var(--ink-tertiary)]"></span>
+                    <span class="font-mono text-[11px]">.editorconfig</span>
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Live Sidebar Filter (⌥⌘J) -->
+            <div class="mt-3">
+              <label class="sr-only" for="demo-tree-filter">Filter files in tree</label>
+              <div class="flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-editor-card)] px-2.5 py-1.5">
+                <svg class="h-3 w-3 shrink-0 text-[var(--ink-tertiary)]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M3 5h14M6 10h8M8.5 15h3" stroke-linecap="round" />
+                </svg>
+                <input
+                  id="demo-tree-filter"
+                  type="search"
+                  placeholder="Filter (⌥⌘J)"
+                  autocomplete="off"
+                  class="w-full bg-transparent text-[11px] text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] focus:outline-none"
+                />
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Editor Card Pane -->
+          <div class="flex flex-col p-2.5 md:col-span-9">
+            <!-- Tab Strip -->
+            <div
+              role="tablist"
+              aria-label="Open editor tabs"
+              class="snap-scroller mb-2 flex items-center gap-1.5"
+            >
+              <button
+                type="button"
+                role="tab"
+                id="tab-btn-swift"
+                aria-selected="true"
+                aria-controls="tab-panel-swift"
+                data-editor-tab-trigger="swift"
+                class="flex shrink-0 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-editor-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] shadow-sm"
+              >
+                <span class="h-2 w-2 rounded-full bg-[#f05138]"></span>
+                <span>CursorApp.swift</span>
+                <span class="rounded bg-[var(--brand-blue-soft)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--brand-blue)]">LSP Hover</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                id="tab-btn-glass"
+                aria-selected="false"
+                aria-controls="tab-panel-glass"
+                data-editor-tab-trigger="glass"
+                class="flex shrink-0 items-center gap-2 rounded-xl border border-transparent px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-pill)] hover:text-[var(--ink-primary)]"
+              >
+                <span class="h-2 w-2 rounded-full bg-[#f05138]"></span>
+                <span>GlassSurface.swift</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                id="tab-btn-markdown"
+                aria-selected="false"
+                aria-controls="tab-panel-markdown"
+                data-editor-tab-trigger="markdown"
+                class="flex shrink-0 items-center gap-2 rounded-xl border border-transparent px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-pill)] hover:text-[var(--ink-primary)]"
+              >
+                <span class="h-2 w-2 rounded-full bg-[var(--brand-blue)]"></span>
+                <span>README.md</span>
+                <span class="font-mono text-[10px] text-[var(--ink-tertiary)]">Preview</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                id="tab-btn-diff"
+                aria-selected="false"
+                aria-controls="tab-panel-diff"
+                data-editor-tab-trigger="diff"
+                class="flex shrink-0 items-center gap-2 rounded-xl border border-transparent px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-pill)] hover:text-[var(--ink-primary)]"
+              >
+                <span class="h-2 w-2 rounded-full bg-[var(--brand-emerald)]"></span>
+                <span>Git Diff</span>
+                <span class="font-mono text-[10px] text-[var(--ink-tertiary)]">⌃⇧G</span>
+              </button>
+            </div>
+
+            <!-- Concentric Editor Card -->
+            <div class="editor-card relative flex flex-1 flex-col overflow-hidden rounded-2xl">
+              <!-- TAB 1: CursorApp.swift + Interactive LSP Hover -->
+              <div
+                id="tab-panel-swift"
+                role="tabpanel"
+                aria-labelledby="tab-btn-swift"
+                data-editor-panel="swift"
+                class="relative flex-1 overflow-x-auto p-4 font-mono text-[12px] leading-[1.7] sm:text-[13px]"
+              >
+                <div class="grid min-w-[540px] grid-cols-[2.25rem_1fr] gap-x-4">
+                  <span class="select-none text-right text-[var(--syn-gutter)]">1</span>
+                  <div><span class="tok-kw">import</span> <span class="tok-type">SwiftUI</span></div>
+
+                  <span class="select-none text-right text-[var(--syn-gutter)]">2</span>
+                  <div><span class="tok-kw">import</span> <span class="tok-type">Shiki</span></div>
+
+                  <span class="select-none text-right text-[var(--syn-gutter)]">3</span>
+                  <div>&nbsp;</div>
+
+                  <span class="select-none text-right text-[var(--syn-gutter)]">4</span>
+                  <div><span class="tok-decl">@main</span></div>
+
+                  <span class="select-none text-right text-[var(--syn-gutter)]">5</span>
+                  <div><span class="tok-decl">struct</span> <span class="tok-type">CursorApp</span>: <span class="tok-type">App</span> &#123;</div>
+
+                  <span class="select-none text-right text-[var(--syn-gutter)]">6</span>
+                  <div class="pl-4"><span class="tok-decl">@NSApplicationDelegateAdaptor</span> <span class="tok-kw">private var</span> <span class="tok-var">delegate</span>: <span class="tok-type">AppDelegate</span></div>
+
+                  <span class="select-none text-right text-[var(--syn-gutter)]">7</span>
+                  <div>&nbsp;</div>
+
+                  <span class="select-none text-right text-[var(--syn-gutter)]">8</span>
+                  <div class="pl-4"><span class="tok-kw">var</span> <span class="tok-var">body</span>: <span class="tok-kw">some</span> <span class="tok-type">Scene</span> &#123;</div>
+
+                  <span class="select-none text-right text-[var(--syn-gutter)]">9</span>
+                  <div class="pl-8"><span class="tok-type">WindowGroup</span>(<span class="tok-str">"Workspace"</span>, <span class="tok-var">for</span>: <span class="tok-type">RecentProject.ID</span>.<span class="tok-kw">self</span>) &#123; <span class="tok-var">$projectID</span> <span class="tok-kw">in</span></div>
+
+                  <span class="select-none text-right text-[var(--syn-gutter)]">10</span>
+                  <div class="pl-12"><span class="tok-type">WorkspaceView</span>(<span class="tok-var">projectID</span>: projectID)</div>
+
+                  <span class="select-none text-right font-semibold text-[var(--syn-gutter-active)]">11</span>
+                  <div class="rounded bg-[var(--brand-blue-soft)]/55 pl-16">
+                    .<button
+                      type="button"
+                      id="lsp-symbol-trigger"
+                      aria-expanded="true"
+                      class="underline decoration-[var(--brand-blue)] decoration-dotted underline-offset-4 hover:decoration-solid"
+                    ><span class="tok-fn">workspaceCard</span></button>()
+                    <span class="ml-2 text-[11px] text-[var(--ink-tertiary)]">// Click to toggle LSP hover</span>
+                  </div>
+
+                  <span class="select-none text-right text-[var(--syn-gutter)]">12</span>
+                  <div class="pl-16">.<span class="tok-fn">syntaxTheme</span>(<span class="tok-type">SyntaxTheme</span>.<span class="tok-prop">vitesse</span>)</div>
+
+                  <span class="select-none text-right text-[var(--syn-gutter)]">13</span>
+                  <div class="pl-16">.<span class="tok-fn">softVerticalScrollEdges</span>()</div>
+
+                  <span class="select-none text-right text-[var(--syn-gutter)]">14</span>
+                  <div class="pl-8">&#125;</div>
+
+                  <span class="select-none text-right text-[var(--syn-gutter)]">15</span>
+                  <div class="pl-8">.<span class="tok-fn">windowStyle</span>(.<span class="tok-prop">hiddenTitleBar</span>)</div>
+
+                  <span class="select-none text-right text-[var(--syn-gutter)]">16</span>
+                  <div class="pl-8">.<span class="tok-fn">defaultSize</span>(<span class="tok-var">width</span>: <span class="tok-num">1180</span>, <span class="tok-var">height</span>: <span class="tok-num">760</span>)</div>
+
+                  <span class="select-none text-right text-[var(--syn-gutter)]">17</span>
+                  <div class="pl-4">&#125;</div>
+
+                  <span class="select-none text-right text-[var(--syn-gutter)]">18</span>
+                  <div>&#125;</div>
+                </div>
+
+                <!-- Interactive LSP Hover Card -->
+                <div
+                  id="lsp-hover-card"
+                  class="glass-card mt-3 rounded-xl p-3 font-sans text-xs sm:absolute sm:right-4 sm:bottom-4 sm:mt-0 sm:w-80"
+                >
+                  <div class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+                    <span class="font-mono text-[11px] font-semibold text-[var(--ink-primary)]">
+                      <span class="tok-decl">func</span> <span class="tok-fn">workspaceCard</span>() -&gt; <span class="tok-kw">some</span> <span class="tok-type">View</span>
+                    </span>
+                    <span class="rounded bg-[var(--brand-emerald-soft)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--brand-emerald)]">
+                      sourcekit-lsp
+                    </span>
+                  </div>
+                  <p class="mt-2 leading-relaxed text-[var(--ink-secondary)]">
+                    Clips the view to concentric Liquid Glass corners on macOS 26+, falling back to
+                    a crisp bordered surface on macOS 15.
+                  </p>
+                  <div class="mt-2.5 flex items-center justify-between text-[11px]">
+                    <span class="font-mono text-[var(--ink-tertiary)]">GlassSurface.swift:23</span>
+                    <button
+                      type="button"
+                      data-editor-tab-trigger="glass"
+                      class="font-medium text-[var(--brand-blue)] hover:underline"
+                    >
+                      ⌥-Click Definition →
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 2: GlassSurface.swift with Minimap -->
+              <div
+                id="tab-panel-glass"
+                role="tabpanel"
+                aria-labelledby="tab-btn-glass"
+                data-editor-panel="glass"
+                hidden
+                class="flex flex-1 overflow-x-auto"
+              >
+                <div class="flex-1 p-4 font-mono text-[12px] leading-[1.7] sm:text-[13px]">
+                  <div class="grid min-w-[500px] grid-cols-[2.25rem_1fr] gap-x-4">
+                    <span class="select-none text-right text-[var(--syn-gutter)]">18</span>
+                    <div><span class="tok-cmt">/// Clips the editor card into concentric Liquid Glass on macOS 26+.</span></div>
+
+                    <span class="select-none text-right text-[var(--syn-gutter)]">19</span>
+                    <div><span class="tok-decl">@ViewBuilder</span></div>
+
+                    <span class="select-none text-right text-[var(--syn-gutter)]">20</span>
+                    <div><span class="tok-decl">func</span> <span class="tok-fn">workspaceCard</span>() -&gt; <span class="tok-kw">some</span> <span class="tok-type">View</span> &#123;</div>
+
+                    <span class="select-none text-right font-semibold text-[var(--syn-gutter-active)]">21</span>
+                    <div class="border-l-2 border-[var(--syn-inserted)] pl-3"><span class="tok-kw">if</span> <span class="tok-pre">#available</span>(<span class="tok-var">macOS</span> <span class="tok-num">26.0</span>, *) &#123;</div>
+
+                    <span class="select-none text-right text-[var(--syn-gutter)]">22</span>
+                    <div class="border-l-2 border-[var(--syn-inserted)] pl-7"><span class="tok-kw">let</span> shape = <span class="tok-type">ConcentricRectangle</span>(</div>
+
+                    <span class="select-none text-right text-[var(--syn-gutter)]">23</span>
+                    <div class="border-l-2 border-[var(--syn-inserted)] pl-11"><span class="tok-var">corners</span>: .<span class="tok-fn">concentric</span>(<span class="tok-var">minimum</span>: .<span class="tok-fn">fixed</span>(<span class="tok-num">14</span>))</div>
+
+                    <span class="select-none text-right text-[var(--syn-gutter)]">24</span>
+                    <div class="border-l-2 border-[var(--syn-inserted)] pl-7">)</div>
+
+                    <span class="select-none text-right text-[var(--syn-gutter)]">25</span>
+                    <div class="border-l-2 border-[var(--syn-inserted)] pl-7"><span class="tok-fn">clipShape</span>(shape).<span class="tok-fn">glassEffect</span>(.<span class="tok-prop">regular</span>, <span class="tok-var">in</span>: shape)</div>
+
+                    <span class="select-none text-right text-[var(--syn-gutter)]">26</span>
+                    <div class="pl-3.5"><span class="tok-kw">&#125; else &#123;</span></div>
+
+                    <span class="select-none text-right text-[var(--syn-gutter)]">27</span>
+                    <div class="pl-7"><span class="tok-kw">let</span> shape = <span class="tok-type">RoundedRectangle</span>(<span class="tok-var">cornerRadius</span>: <span class="tok-num">14</span>, <span class="tok-var">style</span>: .<span class="tok-prop">continuous</span>)</div>
+
+                    <span class="select-none text-right text-[var(--syn-gutter)]">28</span>
+                    <div class="pl-7"><span class="tok-fn">clipShape</span>(shape).<span class="tok-fn">glassSurface</span>(<span class="tok-var">in</span>: shape)</div>
+
+                    <span class="select-none text-right text-[var(--syn-gutter)]">29</span>
+                    <div class="pl-3.5">&#125;</div>
+
+                    <span class="select-none text-right text-[var(--syn-gutter)]">30</span>
+                    <div>&#125;</div>
+                  </div>
+                </div>
+
+                <!-- Optional Minimap Visual -->
+                <div
+                  aria-hidden="true"
+                  class="hidden w-16 shrink-0 border-l border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-2.5 lg:block"
+                >
+                  <div class="rounded bg-[var(--brand-blue-soft)] p-1.5">
+                    <div class="space-y-1 opacity-75">
+                      <div class="h-1 w-9 rounded bg-[var(--syn-comment)]"></div>
+                      <div class="h-1 w-6 rounded bg-[var(--syn-declaration)]"></div>
+                      <div class="h-1 w-10 rounded bg-[var(--syn-keyword)]"></div>
+                      <div class="h-1 w-8 rounded bg-[var(--syn-type)]"></div>
+                      <div class="h-1 w-7 rounded bg-[var(--syn-function)]"></div>
+                      <div class="h-1 w-9 rounded bg-[var(--syn-string)]"></div>
+                    </div>
+                  </div>
+                  <div class="mt-2 space-y-1 px-1.5 opacity-35">
+                    <div class="h-1 w-8 rounded bg-[var(--ink-tertiary)]"></div>
+                    <div class="h-1 w-10 rounded bg-[var(--ink-tertiary)]"></div>
+                    <div class="h-1 w-6 rounded bg-[var(--ink-tertiary)]"></div>
+                    <div class="h-1 w-9 rounded bg-[var(--ink-tertiary)]"></div>
+                    <div class="h-1 w-7 rounded bg-[var(--ink-tertiary)]"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 3: README.md Side-by-Side Live Preview (⇧⌘V) -->
+              <div
+                id="tab-panel-markdown"
+                role="tabpanel"
+                aria-labelledby="tab-btn-markdown"
+                data-editor-panel="markdown"
+                hidden
+                class="grid flex-1 grid-cols-1 divide-y divide-[var(--border-subtle)] sm:grid-cols-2 sm:divide-x sm:divide-y-0"
+              >
+                <div class="p-4 font-mono text-[12px] leading-[1.7]">
+                  <div class="mb-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--ink-tertiary)]">
+                    Markdown Source
+                  </div>
+                  <div><span class="tok-kw"># Cursor for macOS</span></div>
+                  <div class="mt-1 text-[var(--ink-secondary)]">
+                    A fast, native macOS code editor built with <span class="tok-attr">**SwiftUI**</span> and <span class="tok-attr">**AppKit**</span>.
+                  </div>
+                  <div class="mt-2"><span class="tok-kw">## Quick CLI</span></div>
+                  <div class="mt-1 text-[var(--syn-string)]">```sh</div>
+                  <div><span class="tok-fn">cursor</span> .</div>
+                  <div><span class="tok-fn">cursor</span> CursorApp.swift</div>
+                  <div class="text-[var(--syn-string)]">```</div>
+                  <div class="mt-2 text-[var(--ink-secondary)]">
+                    - Offline <span class="tok-link">`ShikiSwift`</span> (37 languages)
+                  </div>
+                  <div class="text-[var(--ink-secondary)]">
+                    - Built-in LSP &amp; Marketplace
+                  </div>
+                </div>
+
+                <div class="bg-[var(--bg-surface-muted)]/60 p-4 text-sm">
+                  <div class="mb-2 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--ink-tertiary)]">
+                    <span>Live Preview</span>
+                    <span class="font-mono normal-case">⇧⌘V</span>
+                  </div>
+                  <h3 class="text-lg font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
+                    Cursor for macOS
+                  </h3>
+                  <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    A fast, native macOS code editor built with <strong class="text-[var(--ink-primary)]">SwiftUI</strong> and <strong class="text-[var(--ink-primary)]">AppKit</strong>.
+                  </p>
+                  <div class="mt-3 text-xs font-semibold text-[var(--ink-primary)]">Quick CLI</div>
+                  <div class="mt-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-editor-card)] p-2.5 font-mono text-[11px]">
+                    <div><span class="tok-fn">cursor</span> .</div>
+                    <div><span class="tok-fn">cursor</span> CursorApp.swift</div>
+                  </div>
+                  <ul class="mt-3 list-disc space-y-1 pl-4 text-xs text-[var(--ink-secondary)]">
+                    <li>Offline <code class="rounded bg-[var(--bg-pill)] px-1 font-mono text-[11px] text-[var(--syn-link)]">ShikiSwift</code> (37 languages)</li>
+                    <li>Built-in LSP &amp; Marketplace</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- TAB 4: Git Source Control Word Diff (⌃⇧G) -->
+              <div
+                id="tab-panel-diff"
+                role="tabpanel"
+                aria-labelledby="tab-btn-diff"
+                data-editor-panel="diff"
+                hidden
+                class="flex-1 p-4 font-mono text-[12px] leading-[1.7]"
+              >
+                <div class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] px-3 py-2 text-[11px]">
+                  <div class="flex items-center gap-2">
+                    <span class="font-semibold text-[var(--ink-primary)]">Cursor/Support/GlassSurface.swift</span>
+                    <span class="text-[var(--syn-inserted)]">+4</span>
+                    <span class="text-[var(--syn-deleted)]">-2</span>
+                  </div>
+                  <button
+                    type="button"
+                    id="demo-stage-hunk"
+                    aria-pressed="false"
+                    class="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface-strong)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-pill)]"
+                  >
+                    Stage Hunk
+                  </button>
+                </div>
+
+                <div class="space-y-0.5 overflow-x-auto">
+                  <div class="px-2 text-[var(--syn-link)]">@@ -20,7 +20,9 @@ extension View &#123;</div>
+                  <div class="px-2 text-[var(--ink-secondary)]">&nbsp; func workspaceCard() -&gt; some View &#123;</div>
+                  <div class="rounded bg-[color-mix(in_oklab,var(--syn-deleted)_14%,transparent)] px-2 text-[var(--syn-deleted)]">
+                    - &nbsp;&nbsp;let shape = RoundedRectangle(cornerRadius: 12)
+                  </div>
+                  <div class="rounded bg-[color-mix(in_oklab,var(--syn-deleted)_14%,transparent)] px-2 text-[var(--syn-deleted)]">
+                    - &nbsp;&nbsp;clipShape(shape).background(.ultraThinMaterial)
+                  </div>
+                  <div class="rounded bg-[color-mix(in_oklab,var(--syn-inserted)_14%,transparent)] px-2 text-[var(--syn-inserted)]">
+                    + &nbsp;&nbsp;if #available(macOS 26.0, *) &#123;
+                  </div>
+                  <div class="rounded bg-[color-mix(in_oklab,var(--syn-inserted)_14%,transparent)] px-2 text-[var(--syn-inserted)]">
+                    + &nbsp;&nbsp;&nbsp;&nbsp;let shape = ConcentricRectangle(corners: .concentric(minimum: .fixed(14)))
+                  </div>
+                  <div class="rounded bg-[color-mix(in_oklab,var(--syn-inserted)_14%,transparent)] px-2 text-[var(--syn-inserted)]">
+                    + &nbsp;&nbsp;&nbsp;&nbsp;clipShape(shape).glassSurface(in: shape)
+                  </div>
+                  <div class="rounded bg-[color-mix(in_oklab,var(--syn-inserted)_14%,transparent)] px-2 text-[var(--syn-inserted)]">
+                    + &nbsp;&nbsp;&#125;
+                  </div>
+                  <div class="px-2 pt-2 text-[11px] text-[var(--ink-tertiary)]">
+                    Line Blame · 9a1ee2e · Elone Hoo · "Concentric Liquid Glass cards on macOS 26+"
+                  </div>
+                </div>
+              </div>
+
+              <!-- Editor Status Bar -->
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]/60 px-3.5 py-1.5 font-mono text-[11px] text-[var(--ink-secondary)]"
+              >
+                <div class="flex items-center gap-3">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[var(--brand-emerald)]"></span>
+                    <span>LSP Ready</span>
+                  </span>
+                  <span id="demo-status-cursor">Ln 11, Col 22</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="hidden sm:inline">Spaces: 4</span>
+                  <span class="hidden sm:inline">UTF-8</span>
+                  <span id="demo-status-lang">Swift</span>
+                  <span data-active-theme-name class="font-semibold text-[var(--ink-primary)]">Vitesse</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Adaptive Theme Dock -->
+      <div class="mt-3.5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-2 px-1 text-xs font-medium text-[var(--ink-primary)]">
+          <span class="rounded-md bg-[var(--bg-surface-strong)] px-2 py-0.5 font-mono text-[11px] shadow-xs">
+            Live Theme
+          </span>
+          <span data-active-theme-pair class="text-[var(--ink-secondary)]">Vitesse Light / Black</span>
+        </div>
+
+        <div
+          class="snap-scroller flex items-center gap-1.5 pb-0.5"
+          role="group"
+          aria-label="Preview adaptive syntax themes"
+        >
+          {
+            ADAPTIVE_THEMES.map((theme, idx) => (
+              <button
+                type="button"
+                data-syntax-theme-btn={theme.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                data-active={idx === 0 ? '' : undefined}
+                class="flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-strong)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] data-[active]:border-[var(--brand-blue)] data-[active]:text-[var(--ink-primary)] data-[active]:ring-1 data-[active]:ring-[var(--brand-blue)]"
+              >
+                <span class="flex items-center gap-0.5" aria-hidden="true">
+                  <span class="h-2 w-2 rounded-full" style={`background:${theme.dark.keyword}`}></span>
+                  <span class="h-2 w-2 rounded-full" style={`background:${theme.dark.type}`}></span>
+                  <span class="h-2 w-2 rounded-full" style={`background:${theme.dark.string}`}></span>
+                </span>
+                <span>{theme.name}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const tabMeta = {
+      swift: { cursor: 'Ln 11, Col 22', lang: 'Swift' },
+      glass: { cursor: 'Ln 21, Col 18', lang: 'Swift' },
+      markdown: { cursor: 'Ln 1, Col 19', lang: 'Markdown · Split Preview' },
+      diff: { cursor: '2 files changed', lang: 'Git Diff' },
+    };
+
+    function selectEditorTab(tabId) {
+      if (!tabMeta[tabId]) return;
+
+      document.querySelectorAll('[data-editor-panel]').forEach((panel) => {
+        const match = panel.getAttribute('data-editor-panel') === tabId;
+        panel.hidden = !match;
+      });
+
+      document.querySelectorAll('[role="tab"][data-editor-tab-trigger]').forEach((btn) => {
+        const match = btn.getAttribute('data-editor-tab-trigger') === tabId;
+        btn.setAttribute('aria-selected', match ? 'true' : 'false');
+        btn.classList.toggle('bg-[var(--bg-editor-card)]', match);
+        btn.classList.toggle('border-[var(--border-strong)]', match);
+        btn.classList.toggle('text-[var(--ink-primary)]', match);
+        btn.classList.toggle('shadow-sm', match);
+        btn.classList.toggle('border-transparent', !match);
+        btn.classList.toggle('text-[var(--ink-secondary)]', !match);
+      });
+
+      document.querySelectorAll('[data-tree-list] [data-editor-tab-trigger]').forEach((btn) => {
+        const match = btn.getAttribute('data-editor-tab-trigger') === tabId;
+        btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+        btn.classList.toggle('bg-[var(--bg-pill-hover)]', match);
+        btn.classList.toggle('font-medium', match);
+        btn.classList.toggle('text-[var(--ink-primary)]', match);
+        btn.classList.toggle('text-[var(--ink-secondary)]', !match);
+      });
+
+      const cursorEl = document.getElementById('demo-status-cursor');
+      const langEl = document.getElementById('demo-status-lang');
+      if (cursorEl) cursorEl.textContent = tabMeta[tabId].cursor;
+      if (langEl) langEl.textContent = tabMeta[tabId].lang;
+    }
+
+    window.__selectEditorTab = selectEditorTab;
+
+    document.addEventListener('click', (event) => {
+      const el = event.target instanceof Element ? event.target : null;
+      const trigger = el?.closest('[data-editor-tab-trigger]');
+      if (trigger) {
+        const tabId = trigger.getAttribute('data-editor-tab-trigger');
+        if (tabId) selectEditorTab(tabId);
+      }
+    });
+
+    const hoverBtn = document.getElementById('lsp-symbol-trigger');
+    const hoverCard = document.getElementById('lsp-hover-card');
+    if (hoverBtn && hoverCard) {
+      hoverBtn.addEventListener('click', () => {
+        const nextHidden = !hoverCard.hidden;
+        hoverCard.hidden = nextHidden;
+        hoverBtn.setAttribute('aria-expanded', nextHidden ? 'false' : 'true');
+      });
+    }
+
+    const stageBtn = document.getElementById('demo-stage-hunk');
+    if (stageBtn) {
+      stageBtn.addEventListener('click', () => {
+        const staged = stageBtn.getAttribute('aria-pressed') === 'true';
+        const next = !staged;
+        stageBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        stageBtn.textContent = next ? 'Staged ✓ (Undo)' : 'Stage Hunk';
+        stageBtn.classList.toggle('text-[var(--brand-emerald)]', next);
+      });
+    }
+
+    const treeFilter = document.getElementById('demo-tree-filter');
+    if (treeFilter instanceof HTMLInputElement) {
+      treeFilter.addEventListener('input', () => {
+        const q = treeFilter.value.trim().toLowerCase();
+        document.querySelectorAll('[data-tree-item]').forEach((item) => {
+          const hay = (item.getAttribute('data-tree-item') || '').toLowerCase();
+          item.hidden = Boolean(q) && !hay.includes(q);
+        });
+      });
+    }
+  })();
+</script>
