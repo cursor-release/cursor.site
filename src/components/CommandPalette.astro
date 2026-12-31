@@ -1,5 +1,4 @@
 ---
-import { ADAPTIVE_THEMES } from '../data/themes';
 import { SITE, type ReleaseInfo } from '../data/site';
 
 interface Props {
@@ -42,36 +41,44 @@ const commands: PaletteCommand[] = [
     action: 'toggle-scheme',
   },
   {
-    id: 'tab-swift',
-    label: 'Preview CursorApp.swift (LSP Hover)',
-    group: 'Interactive Editor',
-    hint: 'Swift',
-    action: 'editor-tab',
-    payload: 'swift',
+    id: 'shot-hero',
+    label: 'View Screenshot: Swift Workspace',
+    group: 'Screenshots',
+    hint: 'Router.swift',
+    action: 'shot-tab',
+    payload: 'hero',
   },
   {
-    id: 'tab-glass',
-    label: 'Preview GlassSurface.swift (Liquid Glass)',
-    group: 'Interactive Editor',
-    hint: 'macOS 26+',
-    action: 'editor-tab',
+    id: 'shot-glass',
+    label: 'View Screenshot: Liquid Glass & Git Blame',
+    group: 'Screenshots',
+    hint: 'GlassCard.swift',
+    action: 'shot-tab',
     payload: 'glass',
   },
   {
-    id: 'tab-markdown',
-    label: 'Preview README.md Side-by-Side',
-    group: 'Interactive Editor',
-    hint: '⇧⌘V',
-    action: 'editor-tab',
-    payload: 'markdown',
+    id: 'shot-typescript',
+    label: 'View Screenshot: TypeScript Highlighting',
+    group: 'Screenshots',
+    hint: 'client.ts',
+    action: 'shot-tab',
+    payload: 'typescript',
   },
   {
-    id: 'tab-diff',
-    label: 'Preview Git Source Control Word Diff',
-    group: 'Interactive Editor',
-    hint: '⌃⇧G',
-    action: 'editor-tab',
-    payload: 'diff',
+    id: 'shot-readme',
+    label: 'View Screenshot: Markdown & Code Fences',
+    group: 'Screenshots',
+    hint: 'README.md',
+    action: 'shot-tab',
+    payload: 'readme',
+  },
+  {
+    id: 'shot-symbols',
+    label: 'View Screenshot: Workspace Symbol Search',
+    group: 'Screenshots',
+    hint: '⌘T',
+    action: 'shot-tab',
+    payload: 'symbols',
   },
   {
     id: 'nav-features',
@@ -82,20 +89,20 @@ const commands: PaletteCommand[] = [
     payload: '/#features',
   },
   {
-    id: 'nav-themes',
-    label: 'Jump to Themes & 37 Languages',
-    group: 'Navigation',
-    hint: '#themes',
-    action: 'href',
-    payload: '/#themes',
-  },
-  {
     id: 'nav-lsp',
     label: 'Jump to LSP Mode & Marketplace',
     group: 'Navigation',
     hint: '#lsp',
     action: 'href',
     payload: '/#lsp',
+  },
+  {
+    id: 'nav-themes',
+    label: 'Jump to Themes & 37 Languages',
+    group: 'Navigation',
+    hint: '#themes',
+    action: 'href',
+    payload: '/#themes',
   },
   {
     id: 'nav-shortcuts',
@@ -121,14 +128,6 @@ const commands: PaletteCommand[] = [
     action: 'external',
     payload: SITE.releasesUrl,
   },
-  ...ADAPTIVE_THEMES.map((theme) => ({
-    id: `theme-${theme.id}`,
-    label: `Theme: ${theme.name}`,
-    group: 'Syntax Themes',
-    hint: theme.pairLabel,
-    action: 'syntax-theme',
-    payload: theme.id,
-  })),
 ];
 ---
 
@@ -149,7 +148,7 @@ const commands: PaletteCommand[] = [
       id="palette-input"
       type="search"
       autofocus
-      placeholder="Type a command, section, or syntax theme…"
+      placeholder="Jump to a section, screenshot, or action…"
       autocomplete="off"
       aria-label="Filter commands"
       class="w-full bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] focus:outline-none"
@@ -200,7 +199,7 @@ const commands: PaletteCommand[] = [
   </div>
 
   <div
-    class="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]/70 px-4 py-2 text-[11px] text-[var(--ink-tertiary)]"
+    class="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-2 text-[11px] text-[var(--ink-tertiary)]"
   >
     <div class="flex items-center gap-3">
       <span><kbd class="font-mono text-[var(--ink-secondary)]">↑↓</kbd> Navigate</span>
@@ -269,14 +268,10 @@ const commands: PaletteCommand[] = [
 
       if (action === 'toggle-scheme') {
         window.__cursorSite?.toggleColorScheme?.();
-      } else if (action === 'syntax-theme') {
-        window.__cursorSite?.setSyntaxTheme?.(payload);
-        const editor = document.querySelector('[aria-label="Interactive Cursor workspace preview"]');
-        editor?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else if (action === 'editor-tab') {
-        window.__selectEditorTab?.(payload);
-        const editor = document.querySelector('[aria-label="Interactive Cursor workspace preview"]');
-        editor?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (action === 'shot-tab') {
+        window.__selectShotTab?.(payload);
+        const showcase = document.querySelector('[aria-label="Cursor app screenshots"]');
+        showcase?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else if (action === 'copy') {
         navigator.clipboard?.writeText(payload);
       } else if (action === 'external') {
@@ -290,7 +285,6 @@ const commands: PaletteCommand[] = [
       dialog.returnValue = '';
     });
 
-    // Progressive light-dismiss fallback when closedby="any" is unsupported (e.g., Safari)
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       const isOutside = (e) => {
         const r = dialog.getBoundingClientRect();

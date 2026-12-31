@@ -9,7 +9,7 @@ import { ADAPTIVE_THEMES, SHIKI_HIGHLIGHT_THEMES } from '../data/themes';
 import { SITE } from '../data/site';
 ---
 
-<!-- Strip 1: Language Servers (Athas "Bring your own / Choose your sandbox" centered rhythm) -->
+<!-- Strip 1: Language Servers -->
 <section id="lsp" class="editorial-divider mx-auto max-w-4xl scroll-mt-20 px-4 py-20 text-center sm:px-6 sm:py-24">
   <h2 class="text-balance text-[32px] font-medium leading-[1.12] tracking-[-0.035em] text-[var(--ink-primary)] sm:text-[40px]">
     Connect your language server.
@@ -33,7 +33,6 @@ import { SITE } from '../data/site';
     }
   </div>
 
-  <!-- Progressive disclosure for LSP Marketplace (exact Athas "Set up a sandbox v" pattern) -->
   <details class="group mt-7 text-center">
     <summary class="inline-flex cursor-pointer list-none items-center justify-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-medium text-[var(--brand-blue)] hover:underline [&::-webkit-details-marker]:hidden">
       <span>Browse LSP Marketplace ({MARKETPLACE_LSP_SERVERS.length} one-click packages)</span>
@@ -85,17 +84,11 @@ import { SITE } from '../data/site';
     highlighting with 10 adaptive glass pairs and 65 bundled themes — zero Node.js runtime required.
   </p>
 
-  <!-- Clickable 10 Adaptive Themes Swatch Strip -->
-  <div class="mt-9 flex flex-wrap items-center justify-center gap-2.5" role="group" aria-label="Adaptive syntax themes">
+  <!-- 10 Adaptive Themes Swatch Strip -->
+  <div class="mt-9 flex flex-wrap items-center justify-center gap-2.5">
     {
-      ADAPTIVE_THEMES.map((theme, idx) => (
-        <button
-          type="button"
-          data-syntax-theme-btn={theme.id}
-          aria-pressed={idx === 0 ? 'true' : 'false'}
-          data-active={idx === 0 ? '' : undefined}
-          class="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] data-[active]:border-[var(--brand-blue)] data-[active]:text-[var(--ink-primary)]"
-        >
+      ADAPTIVE_THEMES.map((theme) => (
+        <span class="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--ink-primary)]">
           <span class="flex items-center gap-0.5" aria-hidden="true">
             <span class="h-2.5 w-2.5 rounded-full" style={`background:${theme.light.keyword}`}></span>
             <span class="h-2.5 w-2.5 rounded-full" style={`background:${theme.light.type}`}></span>
@@ -105,12 +98,11 @@ import { SITE } from '../data/site';
           {theme.isDefault && (
             <span class="font-mono text-[10px] text-[var(--brand-emerald)]">default</span>
           )}
-        </button>
+        </span>
       ))
     }
   </div>
 
-  <!-- Expandable all 37 languages & 65 bundled Shiki themes -->
   <details class="group mt-7 text-center">
     <summary class="inline-flex cursor-pointer list-none items-center justify-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-medium text-[var(--brand-blue)] hover:underline [&::-webkit-details-marker]:hidden">
       <span>Inspect all {TOTAL_LANGUAGE_COUNT} languages &amp; 65 bundled Shiki themes</span>
