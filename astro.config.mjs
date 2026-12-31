@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://cursor.site',
+  site: 'https://cursor.elonehoo.me',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cursor.site/sitemap-index.xml
+Sitemap: https://cursor.elonehoo.me/sitemap-index.xml

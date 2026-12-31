@@ -26,7 +26,7 @@ export const SITE = {
   tagline: 'A fast, native macOS code editor built with SwiftUI and AppKit.',
   description:
     'Cursor is a fast, lightweight, native macOS code editor built with SwiftUI and AppKit. Open a folder, jump across files and symbols, review Git changes, and preview Markdown, HTML, CSV, images, PDFs, and video in a Liquid Glass workspace.',
-  url: 'https://cursor.site',
+  url: 'https://cursor.elonehoo.me',
   orgUrl: 'https://github.com/cursor-release',
   releasesUrl: 'https://github.com/cursor-release/release/releases',
   releaseRepoUrl: 'https://github.com/cursor-release/release',
