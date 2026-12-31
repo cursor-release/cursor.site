@@ -1,0 +1,360 @@
+---
+import {
+  BUILTIN_LSP_SERVERS,
+  KEYBOARD_SHORTCUTS,
+  LANGUAGE_GROUPS,
+  MARKETPLACE_LSP_SERVERS,
+  TOTAL_LANGUAGE_COUNT,
+} from '../data/features';
+import { ADAPTIVE_THEMES, SHIKI_HIGHLIGHT_THEMES } from '../data/themes';
+import { SITE, type ReleaseInfo } from '../data/site';
+
+interface Props {
+  latestRelease: ReleaseInfo;
+}
+
+const { latestRelease } = Astro.props;
+const shasumCmd = `shasum -a 256 ${latestRelease.dmgName}`;
+---
+
+<!-- Engineering Matrix: LSP & Offline Grammars / Themes -->
+<section aria-label="Technical specifications" class="section-rule py-20 sm:py-28">
+  <span class="grid-node top-0 left-[33.3333%] hidden md:block" aria-hidden="true"></span>
+  <span class="grid-node top-0 left-[66.6667%] hidden md:block" aria-hidden="true"></span>
+
+  <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <!-- LSP Mode & Marketplace -->
+      <article id="lsp" class="arch-card scroll-mt-24 flex flex-col justify-between rounded-[4px] p-7 sm:p-8">
+        <div>
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--accent)]">
+              Language Server Protocol
+            </span>
+            <a
+              href={SITE.lspMarketplaceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-mono text-[11.5px] text-[var(--ink-secondary)] underline decoration-white/20 underline-offset-4 transition-colors hover:text-[var(--ink-primary)]"
+            >
+              lsp-marketplace ↗
+            </a>
+          </div>
+
+          <h2 class="mt-3 font-display text-[24px] font-medium tracking-[-0.025em] text-[#f5f4f0]">
+            Built-in LSP & one-click packages
+          </h2>
+          <p class="mt-2 text-[14px] leading-[1.6] text-[var(--ink-secondary)]">
+            Diagnostics, hover docs, go-to-definition, and completions over standard stdio LSP —
+            automatically discovered on your PATH or installed from the Marketplace.
+          </p>
+
+          <div class="mt-6">
+            <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-tertiary)]">
+              6 Built-in Servers
+            </p>
+            <div class="mt-2.5 divide-y divide-white/[0.06] border-y border-white/[0.07]">
+              {
+                BUILTIN_LSP_SERVERS.map((server) => (
+                  <div class="flex items-center justify-between gap-3 py-2.5 text-[13.5px]">
+                    <span class="font-medium text-[var(--ink-primary)]">{server.name}</span>
+                    <code class="font-mono text-[12px] text-[var(--ink-secondary)]">
+                      {server.binary}
+                    </code>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-tertiary)]">
+              6 Marketplace Packages
+            </p>
+            <div class="mt-2.5 flex flex-wrap gap-2">
+              {
+                MARKETPLACE_LSP_SERVERS.map((pkg) => (
+                  <span
+                    title={pkg.packageName}
+                    class="inline-flex items-center gap-1.5 rounded-[6px] border border-white/[0.08] bg-[#141312] px-2.5 py-1 text-[12.5px] text-[var(--ink-secondary)]"
+                  >
+                    <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]/80" aria-hidden="true" />
+                    <span>{pkg.name}</span>
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 37 Offline Languages & 10 Adaptive Themes -->
+      <article id="themes" class="arch-card scroll-mt-24 flex flex-col justify-between rounded-[4px] p-7 sm:p-8">
+        <div>
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--accent)]">
+              ShikiSwift Engine
+            </span>
+            <a
+              href={SITE.shikiSwiftUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-mono text-[11.5px] text-[var(--ink-secondary)] underline decoration-white/20 underline-offset-4 transition-colors hover:text-[var(--ink-primary)]"
+            >
+              shiki-swift ↗
+            </a>
+          </div>
+
+          <h2 class="mt-3 font-display text-[24px] font-medium tracking-[-0.025em] text-[#f5f4f0]">
+            {TOTAL_LANGUAGE_COUNT} offline languages & 75 themes
+          </h2>
+          <p class="mt-2 text-[14px] leading-[1.6] text-[var(--ink-secondary)]">
+            Every grammar ships inside the app bundle. 10 adaptive pairs follow macOS Light and Dark
+            appearance automatically, joined by 65 bundled Shiki themes.
+          </p>
+
+          <!-- 4 Language Groups -->
+          <div class="mt-6 space-y-3.5 border-y border-white/[0.07] py-4">
+            {
+              LANGUAGE_GROUPS.map((group) => (
+                <div class="grid grid-cols-1 gap-1 sm:grid-cols-12 sm:items-baseline">
+                  <span class="font-mono text-[11px] text-[var(--ink-tertiary)] sm:col-span-4">
+                    {group.label}
+                  </span>
+                  <span class="text-[13px] leading-[1.55] text-[var(--ink-secondary)] sm:col-span-8">
+                    {group.languages.join(' · ')}
+                  </span>
+                </div>
+              ))
+            }
+          </div>
+
+          <!-- 10 Adaptive Themes with restrained token dots -->
+          <div class="mt-6">
+            <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-tertiary)]">
+              10 Adaptive Light / Dark Pairs
+            </p>
+            <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-2">
+              {
+                ADAPTIVE_THEMES.map((theme) => (
+                  <div class="flex items-center justify-between gap-2 rounded-[6px] border border-white/[0.07] bg-[#141312] px-3 py-2 text-[12.5px]">
+                    <span class="truncate text-[var(--ink-primary)]">
+                      {theme.name}
+                      {theme.isDefault && (
+                        <span class="ml-1.5 font-mono text-[10px] text-[var(--accent)]">
+                          default
+                        </span>
+                      )}
+                    </span>
+                    <span class="flex shrink-0 items-center gap-1" aria-hidden="true">
+                      <span class="h-1.5 w-1.5 rounded-full" style={`background:${theme.dark.keyword}`} />
+                      <span class="h-1.5 w-1.5 rounded-full" style={`background:${theme.dark.type}`} />
+                      <span class="h-1.5 w-1.5 rounded-full" style={`background:${theme.dark.string}`} />
+                      <span class="h-1.5 w-1.5 rounded-full" style={`background:${theme.dark.function}`} />
+                    </span>
+                  </div>
+                ))
+              }
+            </div>
+
+            <details class="mt-4 rounded-[6px] border border-white/[0.07] bg-[#141312]">
+              <summary class="flex cursor-pointer items-center justify-between px-3.5 py-2.5 text-[12.5px] font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]">
+                <span>Browse +65 bundled Shiki themes</span>
+                <span class="font-mono text-[11px] text-[var(--ink-tertiary)]">expand ▾</span>
+              </summary>
+              <div class="border-t border-white/[0.06] px-3.5 py-3 text-[12px] leading-[1.7] text-[var(--ink-secondary)]">
+                {SHIKI_HIGHLIGHT_THEMES.join(' · ')} · and 41 more offline palettes.
+              </div>
+            </details>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Searchable Keyboard Shortcuts -->
+<section id="shortcuts" aria-labelledby="shortcuts-heading" class="section-rule scroll-mt-20 py-20 sm:py-28">
+  <span class="grid-node top-0 left-[33.3333%] hidden md:block" aria-hidden="true"></span>
+  <span class="grid-node top-0 left-[66.6667%] hidden md:block" aria-hidden="true"></span>
+
+  <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
+    <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+      <div class="max-w-[560px]">
+        <h2
+          id="shortcuts-heading"
+          class="font-display text-[clamp(1.85rem,3.4vw,2.55rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[#f5f4f0]"
+        >
+          Keyboard-first ergonomics
+        </h2>
+        <p class="mt-3 text-[15px] leading-[1.6] text-[var(--ink-secondary)]">
+          Ships with Cursor, VS Code, and Xcode keymap presets. Filter all {KEYBOARD_SHORTCUTS.length}{' '}
+          core bindings below or press <kbd class="kbd-cap mx-0.5">⌘P</kbd> anywhere on this page.
+        </p>
+      </div>
+
+      <div class="w-full max-w-[300px]">
+        <label for="shortcut-filter" class="sr-only">Filter keyboard shortcuts</label>
+        <input
+          id="shortcut-filter"
+          type="search"
+          placeholder="Filter shortcuts (e.g. symbol, split, git)…"
+          autocomplete="off"
+          class="w-full rounded-[8px] border border-white/[0.11] bg-[#191817] px-3.5 py-2 text-[13.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] focus:border-[var(--accent)] focus:outline-none"
+        />
+      </div>
+    </div>
+
+    <!-- Category filter pills -->
+    <div class="mt-6 flex flex-wrap items-center gap-1.5" role="group" aria-label="Shortcut categories">
+      {
+        [
+          ['all', 'All (20)'],
+          ['navigation', 'Navigation'],
+          ['panes', 'Panes & Tabs'],
+          ['editing', 'Editing'],
+          ['git-preview', 'Git & Preview'],
+        ].map(([value, label], idx) => (
+          <button
+            type="button"
+            data-shortcut-cat={value}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'cursor-pointer rounded-[6px] border px-3 py-1.5 font-mono text-[11.5px] transition-colors',
+              idx === 0
+                ? 'border-white/[0.2] bg-[#242320] text-[#f5f4f0]'
+                : 'border-white/[0.07] bg-transparent text-[var(--ink-secondary)] hover:border-white/[0.16] hover:text-[var(--ink-primary)]',
+            ]}
+          >
+            {label}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Hairline architectural 2-column table -->
+    <div class="mt-5 grid grid-cols-1 border border-white/[0.08] bg-[#171615] md:grid-cols-2">
+      {
+        KEYBOARD_SHORTCUTS.map((item) => (
+          <div
+            data-shortcut-row
+            data-category={item.category}
+            data-search={`${item.action} ${item.keys.join(' ')} ${(item.altKeys || []).join(' ')} ${item.category}`.toLowerCase()}
+            class="flex items-center justify-between gap-4 border-b border-white/[0.065] px-5 py-3.5 md:odd:border-r md:odd:border-white/[0.065]"
+          >
+            <span class="text-[13.5px] text-[var(--ink-primary)]">{item.action}</span>
+            <div class="flex shrink-0 items-center gap-1">
+              {item.keys.map((k) => (
+                <kbd class="kbd-cap">{k}</kbd>
+              ))}
+              {item.altKeys && (
+                <>
+                  <span class="px-1 font-mono text-[11px] text-[var(--ink-tertiary)]">/</span>
+                  {item.altKeys.map((k) => (
+                    <kbd class="kbd-cap">{k}</kbd>
+                  ))}
+                </>
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <p id="shortcut-empty" hidden class="mt-6 text-center text-sm text-[var(--ink-secondary)]">
+      No shortcuts match your filter.
+    </p>
+
+    <!-- Compact Download + SHA-256 Verification Bar -->
+    <div
+      id="download"
+      class="mt-14 scroll-mt-24 flex flex-col justify-between gap-6 border border-white/[0.09] bg-[#191817] p-6 sm:p-8 lg:flex-row lg:items-center"
+    >
+      <div class="flex items-center gap-4">
+        <img
+          src="/images/cursor-logo.png"
+          alt=""
+          width="48"
+          height="48"
+          loading="lazy"
+          class="h-12 w-12 shrink-0 rounded-[12px] border border-white/[0.1] bg-[#131211] p-1"
+        />
+        <div>
+          <p class="font-display text-[20px] font-medium tracking-[-0.02em] text-[#f5f4f0]">
+            {latestRelease.name} for macOS
+          </p>
+          <p class="mt-0.5 font-mono text-[12px] text-[var(--ink-secondary)]">
+            {latestRelease.dmgName} · {latestRelease.dmgSizeLabel} · Apple silicon · macOS 15+
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a href={latestRelease.dmgUrl} class="btn-bone">
+          Download DMG
+        </a>
+        <a href="/releases" class="btn-outline">
+          Releases & SHA-256
+        </a>
+        <button
+          type="button"
+          data-copy-text={shasumCmd}
+          class="inline-flex cursor-pointer items-center gap-2 rounded-[8px] border border-white/[0.09] bg-[#131211] px-3 py-2 font-mono text-[11.5px] text-[var(--ink-secondary)] transition-colors hover:border-white/[0.22] hover:text-[var(--ink-primary)]"
+          title="Copy SHA-256 verification command"
+        >
+          <span class="max-w-[190px] truncate">{shasumCmd}</span>
+          <span data-copy-label class="text-[var(--accent)]">Copy</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const input = document.getElementById('shortcut-filter');
+    const catButtons = Array.from(document.querySelectorAll('[data-shortcut-cat]'));
+    const rows = Array.from(document.querySelectorAll('[data-shortcut-row]'));
+    const emptyEl = document.getElementById('shortcut-empty');
+
+    if (!(input instanceof HTMLInputElement) || !rows.length) return;
+
+    let activeCategory = 'all';
+
+    function applyFilter() {
+      const q = input.value.trim().toLowerCase();
+      let visible = 0;
+
+      rows.forEach((row) => {
+        const cat = row.getAttribute('data-category') || '';
+        const hay = row.getAttribute('data-search') || '';
+        const matchCat = activeCategory === 'all' || cat === activeCategory;
+        const matchText = !q || hay.includes(q);
+        const show = matchCat && matchText;
+        row.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    }
+
+    catButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-shortcut-cat') || 'all';
+        catButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('border-white/[0.2]', active);
+          b.classList.toggle('bg-[#242320]', active);
+          b.classList.toggle('text-[#f5f4f0]', active);
+          b.classList.toggle('border-white/[0.07]', !active);
+          b.classList.toggle('bg-transparent', !active);
+          b.classList.toggle('text-[var(--ink-secondary)]', !active);
+        });
+        applyFilter();
+      });
+    });
+
+    input.addEventListener('input', applyFilter);
+  })();
+</script>

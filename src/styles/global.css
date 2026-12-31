@@ -1,325 +1,285 @@
 @import '@fontsource-variable/geist';
+@import '@fontsource-variable/manrope';
 @import '@fontsource-variable/geist-mono';
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
-    'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+  --font-display: 'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Display',
+    sans-serif;
+  --font-sans: 'Manrope Variable', 'Manrope', -apple-system, BlinkMacSystemFont, 'SF Pro Text',
+    sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
+    monospace;
 }
 
-/* Color interpolation & modern light-dark color-scheme architecture */
 :root {
-  --in-oklab: ;
-  --in-oklch: ;
+  color-scheme: dark;
 
-  color-scheme: light dark;
+  /* Rudus warm architectural concrete charcoal palette */
+  --bg-page: #131211;
+  --bg-surface: #191817;
+  --bg-surface-hover: #1f1e1c;
+  --bg-elevated: #232220;
+  --bg-stage: #161514;
+  --bg-pill: rgba(255, 255, 255, 0.05);
 
-  &:has(> head > meta[name='color-scheme'][content='dark']) {
-    color-scheme: dark;
-  }
+  --ink-primary: #f3f2ef;
+  --ink-secondary: #a19f9a;
+  --ink-tertiary: #73716c;
+  --ink-ghost: rgba(255, 255, 255, 0.28);
 
-  &:has(> head > meta[name='color-scheme'][content='light']) {
-    color-scheme: light;
-  }
+  --bone: #e8e7e4;
+  --bone-hover: #f5f4f1;
+  --bone-ink: #131211;
 
-  /* Athas-inspired crisp daylight white × Zed-inspired obsidian dark */
-  --bg-canvas: light-dark(#ffffff, #0c0e13);
-  --bg-subtle: light-dark(#fafafa, #11141b);
-  --bg-window: light-dark(#ffffff, #12151d);
-  --bg-window-sidebar: light-dark(#f8f9fb, #10131a);
-  --bg-window-bar: light-dark(#fcfcfd, #141821);
-  --bg-elevated: light-dark(#ffffff, #151923);
-  --bg-pill: light-dark(rgba(22, 22, 22, 0.045), rgba(255, 255, 255, 0.065));
-  --bg-pill-hover: light-dark(rgba(22, 22, 22, 0.08), rgba(255, 255, 255, 0.11));
+  --accent: #63d297;
+  --accent-soft: rgba(99, 210, 151, 0.14);
+  --accent-border: rgba(99, 210, 151, 0.36);
 
-  --ink-primary: light-dark(#161616, #f3f5f9);
-  --ink-secondary: light-dark(#5b6068, #9aa3b4);
-  --ink-tertiary: light-dark(#8c919a, #6c7587);
-  --ink-inverted: light-dark(#ffffff, #0c0e13);
+  --grid-line: rgba(255, 255, 255, 0.065);
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --border-button: #504e4a;
 
-  --border-hairline: light-dark(#eceef1, rgba(255, 255, 255, 0.085));
-  --border-subtle: light-dark(rgba(22, 22, 22, 0.08), rgba(255, 255, 255, 0.095));
-  --border-strong: light-dark(rgba(22, 22, 22, 0.14), rgba(255, 255, 255, 0.16));
-  --border-window: light-dark(rgba(15, 23, 42, 0.1), rgba(255, 255, 255, 0.12));
-
-  /* Cursor sky-cobalt accent + Vitesse emerald */
-  --brand-blue: light-dark(#1b74f7, #5aa4ff);
-  --btn-blue-top: light-dark(#1f78ff, #1b70ea);
-  --btn-blue-bottom: light-dark(#1264e8, #1258c7);
-  --brand-blue-soft: light-dark(rgba(27, 116, 247, 0.09), rgba(90, 164, 255, 0.14));
-  --brand-emerald: light-dark(#1c6b48, #4d9375);
-  --brand-emerald-soft: light-dark(rgba(28, 107, 72, 0.1), rgba(77, 147, 117, 0.15));
-
-  /* Refined shadows */
-  --shadow-window: light-dark(
-    0 2px 6px rgba(15, 23, 42, 0.04),
-    0 24px 60px -18px rgba(15, 23, 42, 0.16),
-    0 2px 8px rgba(0, 0, 0, 0.4),
-    0 32px 72px -18px rgba(0, 0, 0, 0.78)
-  );
-  --shadow-frame-crop: light-dark(
-    0 1px 3px rgba(15, 23, 42, 0.05),
-    0 18px 40px -14px rgba(15, 23, 42, 0.14),
-    0 2px 8px rgba(0, 0, 0, 0.35),
-    0 20px 44px -14px rgba(0, 0, 0, 0.7)
-  );
-
-  /* Syntax highlighting tokens (default: Vitesse Light / Dark from SyntaxTheme.swift) */
-  --syn-keyword: light-dark(#1e754f, #4d9375);
-  --syn-declaration: light-dark(#ab5959, #cb7676);
-  --syn-type: light-dark(#2e8f82, #5da994);
-  --syn-string: light-dark(#b56959, #c98a7d);
-  --syn-number: light-dark(#2f798a, #4c9a91);
-  --syn-comment: light-dark(#8a988a, #859685);
-  --syn-function: light-dark(#59873a, #80a665);
-  --syn-variable: light-dark(#b07d48, #bd976a);
-  --syn-property: light-dark(#998418, #b8a965);
-  --syn-link: light-dark(#1c6b48, #4d9375);
-  --syn-inserted: light-dark(#22863a, #85e89d);
-  --syn-deleted: light-dark(#b31d28, #fdaeb7);
-  --syn-attribute: light-dark(#b07d48, #bd976a);
-  --syn-preprocessor: light-dark(#ab5959, #cb7676);
-  --syn-gutter: light-dark(#a4a8b0, #687082);
-  --syn-gutter-active: light-dark(#161616, #f3f5f9);
-}
-
-@supports (background: linear-gradient(in oklab, white, black)) {
-  :root {
-    --in-oklab: in oklab;
-    --in-oklch: in oklch;
-  }
+  --radius-btn: 8px;
 }
 
 html {
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-page);
   color: var(--ink-primary);
   font-family: var(--font-sans);
-  scroll-behavior: smooth;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: no-preference) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
   }
 }
 
 body {
-  margin: 0;
+  position: relative;
   min-height: 100dvh;
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-page);
   color: var(--ink-primary);
   overflow-x: clip;
 }
 
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--brand-blue);
-  outline-offset: 3px;
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
 }
 
-:where(button, a.btn-primary, a.btn-dark, a.btn-outline) {
+:where(a, button, summary, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Subtle matte architectural concrete texture */
+.concrete-noise {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Continuous vertical architectural guide lines across the viewport */
+.blueprint-rails {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+.blueprint-rails-inner {
+  position: relative;
+  margin-inline: auto;
+  height: 100%;
+  width: 100%;
+  max-width: 1280px;
+  border-inline: 1px solid var(--grid-line);
+}
+
+.blueprint-rails-inner::before,
+.blueprint-rails-inner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--grid-line);
+}
+
+.blueprint-rails-inner::before {
+  left: 33.3333%;
+}
+
+.blueprint-rails-inner::after {
+  left: 66.6667%;
+}
+
+@media (max-width: 767px) {
+  .blueprint-rails-inner::before,
+  .blueprint-rails-inner::after {
+    display: none;
+  }
+}
+
+/* Tiny 5x5 architectural drafting junction squares */
+.grid-node {
+  pointer-events: none;
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: var(--bg-page);
+  transform: translate(-50%, -50%);
+}
+
+.grid-node-emerald {
+  pointer-events: none;
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(99, 210, 151, 0.55);
+  transform: translate(-50%, -50%);
+}
+
+/* Section hairline divider */
+.section-rule {
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Rudus-exact buttons */
+.btn-bone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-btn);
+  background: var(--bone);
+  color: var(--bone-ink);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid transparent;
   transition:
-    background-color 150ms ease-out,
-    border-color 150ms ease-out,
-    color 150ms ease-out,
-    box-shadow 150ms ease-out,
-    filter 150ms ease-out,
-    scale 130ms ease-out;
+    background-color 140ms ease,
+    transform 140ms ease;
 }
 
-:where(button:not(:disabled), a.btn-primary, a.btn-dark, a.btn-outline):active {
-  scale: 0.975;
+.btn-bone:hover {
+  background: var(--bone-hover);
 }
 
-/* Signature Athas rounded-full primary azure pill */
-.btn-primary {
-  background: linear-gradient(
-    to bottom var(--in-oklab),
-    var(--btn-blue-top),
-    var(--btn-blue-bottom)
-  );
-  color: #ffffff;
-  border: 1px solid color-mix(in oklab, var(--btn-blue-top) 78%, white 22%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 1px 2px rgba(15, 23, 42, 0.12),
-    0 8px 20px -10px rgba(27, 116, 247, 0.55);
-}
-
-.btn-primary:hover {
-  filter: brightness(1.06);
-}
-
-/* Iconic dark pill button (Athas "Built in the open" style) */
-.btn-dark {
-  background-color: var(--ink-primary);
-  color: var(--ink-inverted);
-  border: 1px solid var(--ink-primary);
-}
-
-.btn-dark:hover {
-  opacity: 0.88;
+.btn-bone:active {
+  transform: translateY(1px);
 }
 
 .btn-outline {
-  background-color: var(--bg-elevated);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-btn);
+  background: rgba(255, 255, 255, 0.015);
   color: var(--ink-primary);
-  border: 1px solid var(--border-strong);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--border-button);
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    transform 140ms ease;
 }
 
 .btn-outline:hover {
-  background-color: var(--bg-subtle);
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.34);
 }
 
-/* Tactile macOS keycap */
+.btn-outline:active {
+  transform: translateY(1px);
+}
+
+.btn-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.44rem 1.05rem;
+  border: 1px solid var(--border-button);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.btn-nav-pill:hover {
+  background: var(--bone);
+  color: var(--bone-ink);
+  border-color: var(--bone);
+}
+
+/* Tactile architectural dark keycap */
 .kbd-cap {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 1.45rem;
-  height: 1.45rem;
-  padding: 0 0.38rem;
-  border-radius: 0.375rem;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: 0.42rem;
+  border-radius: 5px;
+  background: #1e1d1b;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.55);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 500;
   line-height: 1;
   color: var(--ink-primary);
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 1px 0 var(--border-subtle);
 }
 
-/* Hero atmospheric sky layer (daylight sky in light mode, twilight obsidian sky in dark mode) */
-.sky-layer-light {
-  display: block;
-}
-.sky-layer-dark {
-  display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .sky-layer-light {
-    display: none;
-  }
-  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .sky-layer-dark {
-    display: block;
-  }
-}
-
-:root:has(> head > meta[name='color-scheme'][content='dark']) .sky-layer-light {
-  display: none;
-}
-:root:has(> head > meta[name='color-scheme'][content='dark']) .sky-layer-dark {
-  display: block;
-}
-:root:has(> head > meta[name='color-scheme'][content='light']) .sky-layer-light {
-  display: block;
-}
-:root:has(> head > meta[name='color-scheme'][content='light']) .sky-layer-dark {
-  display: none;
-}
-
-.sky-fade-overlay {
-  background: linear-gradient(
-    to bottom var(--in-oklab),
-    transparent 0%,
-    transparent 52%,
-    color-mix(in oklab, var(--bg-canvas) 70%, transparent) 80%,
-    var(--bg-canvas) 100%
-  );
-}
-
-/* Athas-style sky-framed feature crop container */
-.sky-story-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: 1.5rem;
+/* Architectural matte card */
+.arch-card {
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  background-color: light-dark(#e8f2ff, #111827);
 }
 
-.sky-story-frame .story-crop-window {
-  background-color: var(--bg-window);
-  border-top: 1px solid var(--border-window);
-  border-left: 1px solid var(--border-window);
-  box-shadow: var(--shadow-frame-crop);
-}
-
-/* Crisp macOS hero window */
-.macos-window {
-  background-color: var(--bg-window);
-  border: 1px solid var(--border-window);
-  box-shadow: var(--shadow-window);
-}
-
-/* Hairline editorial divider */
-.editorial-divider {
-  border-top: 1px solid var(--border-hairline);
-}
-
-/* Syntax token classes */
-.tok-kw { color: var(--syn-keyword); }
-.tok-decl { color: var(--syn-declaration); }
-.tok-type { color: var(--syn-type); }
-.tok-str { color: var(--syn-string); }
-.tok-num { color: var(--syn-number); }
-.tok-cmt { color: var(--syn-comment); font-style: italic; }
-.tok-fn { color: var(--syn-function); }
-.tok-var { color: var(--syn-variable); }
-.tok-prop { color: var(--syn-property); }
-.tok-attr { color: var(--syn-attribute); }
-.tok-pre { color: var(--syn-preprocessor); }
-.tok-link { color: var(--syn-link); }
-.tok-ins { color: var(--syn-inserted); }
-.tok-del { color: var(--syn-deleted); }
-
-/* Color-scheme toggle icon branching without JS */
-.theme-icon-sun {
-  display: none;
-}
-.theme-icon-moon {
-  display: inline-flex;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .theme-icon-sun {
-    display: inline-flex;
-  }
-  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .theme-icon-moon {
-    display: none;
-  }
-}
-
-:root:has(> head > meta[name='color-scheme'][content='dark']) .theme-icon-sun {
-  display: inline-flex;
-}
-:root:has(> head > meta[name='color-scheme'][content='dark']) .theme-icon-moon {
-  display: none;
-}
-:root:has(> head > meta[name='color-scheme'][content='light']) .theme-icon-sun {
-  display: none;
-}
-:root:has(> head > meta[name='color-scheme'][content='light']) .theme-icon-moon {
-  display: inline-flex;
-}
-
-/* Native <dialog> command palette styling per modern-web-guidance */
+/* Native <dialog> command palette — follows modern-web-guidance */
 dialog.palette-dialog {
+  width: min(600px, calc(100vw - 2rem));
+  max-height: min(76dvh, 520px);
+  margin: auto;
   padding: 0;
+  border-radius: 12px;
   border: 1px solid var(--border-strong);
-  border-radius: 1rem;
-  background-color: var(--bg-window);
+  background: #181716;
   color: var(--ink-primary);
-  width: min(37rem, calc(100vw - 2rem));
-  max-height: min(31rem, calc(100dvh - 4rem));
-  margin: min(14vh, 7.5rem) auto auto;
-  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.35);
-  overflow: hidden;
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.75);
 }
 
 dialog.palette-dialog:modal {
@@ -327,63 +287,40 @@ dialog.palette-dialog:modal {
 }
 
 dialog.palette-dialog::backdrop {
-  background-color: light-dark(rgba(15, 23, 42, 0.24), rgba(0, 0, 0, 0.56));
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  background: rgba(8, 8, 7, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  dialog.palette-dialog {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.985);
-    transition:
-      opacity 150ms ease-out,
-      transform 170ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      display 150ms,
-      overlay 150ms;
-    transition-behavior: allow-discrete;
-  }
-
-  dialog.palette-dialog[open] {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-  @starting-style {
-    dialog.palette-dialog[open] {
-      opacity: 0;
-      transform: translateY(-6px) scale(0.985);
-    }
-  }
+/* Details disclosure arrow reset */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
 }
 
-dialog.palette-dialog[open] {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Native horizontal scroller with snap (inside @layer components so Tailwind responsive display utilities win) */
 @layer components {
   .snap-scroller {
     display: flex;
     overflow-x: auto;
-    scroll-snap-type: x proximity;
+    scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
 
   .snap-scroller::-webkit-scrollbar {
     display: none;
   }
-
-  .snap-scroller > * {
-    scroll-snap-align: start;
-  }
 }
 
-/* Subtle bottom fade on large ecosystem grids (inspired by zed.dev) */
-.ecosystem-fade-mask {
-  mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

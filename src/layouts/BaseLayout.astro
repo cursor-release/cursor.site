@@ -10,14 +10,14 @@ interface Props {
 }
 
 const {
-  title = 'Cursor — Native macOS Code Editor in Liquid Glass',
+  title = 'Cursor — Native macOS Code Editor',
   description = SITE.description,
   canonicalPath = '/',
   latestRelease,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
-const ogImageUrl = new URL('/images/screenshots/hero-light.png', SITE.url).toString();
+const ogImageUrl = new URL('/images/screenshots/hero-dark.png', SITE.url).toString();
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -44,15 +44,8 @@ const structuredData = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <script is:inline>
-      try {
-        var savedScheme = localStorage.getItem('color-scheme');
-        if (savedScheme === 'light' || savedScheme === 'dark') {
-          document.querySelector('meta[name="color-scheme"]').content = savedScheme;
-        }
-      } catch (e) {}
-    </script>
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#131211" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -75,76 +68,57 @@ const structuredData = {
 
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body class="selection:bg-[var(--brand-blue-soft)] selection:text-[var(--ink-primary)]">
+  <body class="selection:bg-[var(--accent-soft)] selection:text-[var(--ink-primary)]">
+    <!-- Subtle matte concrete grain + continuous vertical blueprint rails -->
+    <div class="concrete-noise" aria-hidden="true"></div>
+    <div class="blueprint-rails" aria-hidden="true">
+      <div class="blueprint-rails-inner"></div>
+    </div>
+
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[var(--bg-elevated)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:shadow-lg"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[var(--bone)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--bone-ink)]"
     >
       Skip to content
     </a>
 
-    <slot />
+    <div class="relative z-10">
+      <slot />
+    </div>
 
     <script is:inline>
       (function () {
-        const meta = document.querySelector('meta[name="color-scheme"]');
-        const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+        let appPreviewScheme = 'dark';
 
-        function getSystemScheme() {
-          return darkMedia.matches ? 'dark' : 'light';
-        }
-
-        function getStoredScheme() {
-          try {
-            const v = localStorage.getItem('color-scheme');
-            return v === 'light' || v === 'dark' ? v : null;
-          } catch {
-            return null;
-          }
-        }
-
-        function applyColorScheme(value) {
-          if (!meta) return;
-          meta.content = value === 'light' || value === 'dark' ? value : 'light dark';
-        }
-
-        function toggleColorScheme() {
-          const stored = getStoredScheme();
-          const system = getSystemScheme();
-          const rendered = stored ?? system;
-          const target = rendered === 'dark' ? 'light' : 'dark';
-
-          try {
-            if (target === system) {
-              localStorage.removeItem('color-scheme');
-              applyColorScheme(null);
-            } else {
-              localStorage.setItem('color-scheme', target);
-              applyColorScheme(target);
+        function setAppPreviewScheme(scheme) {
+          appPreviewScheme = scheme === 'light' ? 'light' : 'dark';
+          document.querySelectorAll('[data-app-shot]').forEach((img) => {
+            if (!(img instanceof HTMLImageElement)) return;
+            const nextSrc =
+              appPreviewScheme === 'light' ? img.dataset.lightSrc : img.dataset.darkSrc;
+            if (nextSrc && img.getAttribute('src') !== nextSrc) {
+              img.setAttribute('src', nextSrc);
             }
-          } catch {
-            applyColorScheme(target);
-          }
+          });
 
-          window.dispatchEvent(
-            new CustomEvent('cursor:color-scheme-change', { detail: { scheme: target } })
-          );
+          document.querySelectorAll('[data-preview-scheme]').forEach((btn) => {
+            const active = btn.getAttribute('data-preview-scheme') === appPreviewScheme;
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.setAttribute('data-active', active ? 'true' : 'false');
+          });
         }
 
-        window.addEventListener('storage', (event) => {
-          if (event.key === 'color-scheme') {
-            applyColorScheme(
-              event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : null
-            );
-          }
-        });
+        function toggleAppPreviewScheme() {
+          setAppPreviewScheme(appPreviewScheme === 'dark' ? 'light' : 'dark');
+        }
 
         document.addEventListener('click', (event) => {
           const target = event.target instanceof Element ? event.target : null;
           if (!target) return;
 
-          if (target.closest('[data-color-scheme-toggle]')) {
-            toggleColorScheme();
+          const schemeBtn = target.closest('[data-preview-scheme]');
+          if (schemeBtn) {
+            setAppPreviewScheme(schemeBtn.getAttribute('data-preview-scheme') || 'dark');
             return;
           }
 
@@ -166,7 +140,11 @@ const structuredData = {
           }
         });
 
-        window.__cursorSite = { toggleColorScheme };
+        window.__cursorSite = {
+          getAppPreviewScheme: () => appPreviewScheme,
+          setAppPreviewScheme,
+          toggleAppPreviewScheme,
+        };
       })();
     </script>
   </body>

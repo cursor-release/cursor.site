@@ -27,55 +27,55 @@ const commands: PaletteCommand[] = [
   },
   {
     id: 'releases-page',
-    label: 'Open Releases & Checksums',
+    label: 'Open Releases & SHA-256 Checksums',
     group: 'Navigation',
     hint: '/releases',
     action: 'href',
     payload: '/releases',
   },
   {
-    id: 'toggle-scheme',
-    label: 'Toggle Light / Dark Appearance',
-    group: 'Appearance',
-    hint: 'System adaptive',
-    action: 'toggle-scheme',
+    id: 'toggle-app-appearance',
+    label: 'Toggle Cursor.app Screenshots (Dark / Light)',
+    group: 'Preview',
+    hint: 'Screenshots',
+    action: 'toggle-preview',
   },
   {
     id: 'shot-hero',
-    label: 'View Screenshot: Swift Workspace',
-    group: 'Screenshots',
-    hint: 'Router.swift',
+    label: 'View Screenshot: Router.swift Workspace',
+    group: 'Workspace',
+    hint: 'Swift · Vitesse',
     action: 'shot-tab',
     payload: 'hero',
   },
   {
     id: 'shot-glass',
-    label: 'View Screenshot: Liquid Glass & Git Blame',
-    group: 'Screenshots',
-    hint: 'GlassCard.swift',
+    label: 'View Screenshot: GlassCard.swift & Git Blame',
+    group: 'Workspace',
+    hint: 'Liquid Glass',
     action: 'shot-tab',
     payload: 'glass',
   },
   {
     id: 'shot-typescript',
-    label: 'View Screenshot: TypeScript Highlighting',
-    group: 'Screenshots',
-    hint: 'client.ts',
+    label: 'View Screenshot: client.ts TypeScript',
+    group: 'Workspace',
+    hint: 'ShikiSwift',
     action: 'shot-tab',
     payload: 'typescript',
   },
   {
     id: 'shot-readme',
-    label: 'View Screenshot: Markdown & Code Fences',
-    group: 'Screenshots',
-    hint: 'README.md',
+    label: 'View Screenshot: README.md Code Fences',
+    group: 'Workspace',
+    hint: 'Markdown',
     action: 'shot-tab',
     payload: 'readme',
   },
   {
     id: 'shot-symbols',
     label: 'View Screenshot: Workspace Symbol Search',
-    group: 'Screenshots',
+    group: 'Workspace',
     hint: '⌘T',
     action: 'shot-tab',
     payload: 'symbols',
@@ -98,7 +98,7 @@ const commands: PaletteCommand[] = [
   },
   {
     id: 'nav-themes',
-    label: 'Jump to Themes & 37 Languages',
+    label: 'Jump to 37 Languages & 75 Themes',
     group: 'Navigation',
     hint: '#themes',
     action: 'href',
@@ -114,7 +114,7 @@ const commands: PaletteCommand[] = [
   },
   {
     id: 'copy-cli',
-    label: 'Copy CLI command: cursor .',
+    label: 'Copy CLI launcher command: cursor .',
     group: 'Actions',
     hint: 'Clipboard',
     action: 'copy',
@@ -139,7 +139,7 @@ const commands: PaletteCommand[] = [
 >
   <h1 id="palette-title" class="sr-only">Cursor Quick Open and Command Palette</h1>
 
-  <div class="flex items-center gap-2.5 border-b border-[var(--border-subtle)] px-4 py-3">
+  <div class="flex items-center gap-2.5 border-b border-white/[0.08] px-4 py-3">
     <svg class="h-4 w-4 shrink-0 text-[var(--ink-tertiary)]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
       <circle cx="9" cy="9" r="5.5" />
       <path d="M13.5 13.5 17 17" stroke-linecap="round" />
@@ -158,7 +158,7 @@ const commands: PaletteCommand[] = [
         type="submit"
         value="cancel"
         aria-label="Close Command Palette"
-        class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-pill)] px-2 py-1 font-mono text-[11px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+        class="cursor-pointer rounded-[6px] border border-white/[0.1] bg-white/[0.04] px-2 py-1 font-mono text-[11px] text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
       >
         Esc
       </button>
@@ -177,16 +177,16 @@ const commands: PaletteCommand[] = [
           data-payload={cmd.payload || ''}
           data-search={`${cmd.label} ${cmd.group} ${cmd.hint}`.toLowerCase()}
           class:list={[
-            'flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors',
+            'flex w-full cursor-pointer items-center justify-between gap-3 rounded-[8px] px-3 py-2.5 text-left text-[13.5px] transition-colors',
             idx === 0
-              ? 'bg-[var(--brand-blue-soft)] text-[var(--ink-primary)]'
-              : 'text-[var(--ink-primary)] hover:bg-[var(--bg-pill)]',
+              ? 'bg-[var(--accent-soft)] text-[#f5f4f0]'
+              : 'text-[var(--ink-primary)] hover:bg-white/[0.05]',
           ]}
         >
           <span class="min-w-0 truncate font-medium">{cmd.label}</span>
           <span class="flex shrink-0 items-center gap-2 text-xs text-[var(--ink-tertiary)]">
             <span class="hidden sm:inline">{cmd.group}</span>
-            <span class="rounded-md bg-[var(--bg-pill)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-secondary)]">
+            <span class="rounded-[5px] border border-white/[0.08] bg-[#131211] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-secondary)]">
               {cmd.hint}
             </span>
           </span>
@@ -198,15 +198,13 @@ const commands: PaletteCommand[] = [
     </p>
   </div>
 
-  <div
-    class="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-2 text-[11px] text-[var(--ink-tertiary)]"
-  >
+  <div class="flex items-center justify-between border-t border-white/[0.08] bg-[#141312] px-4 py-2 text-[11px] text-[var(--ink-tertiary)]">
     <div class="flex items-center gap-3">
       <span><kbd class="font-mono text-[var(--ink-secondary)]">↑↓</kbd> Navigate</span>
       <span><kbd class="font-mono text-[var(--ink-secondary)]">↵</kbd> Run</span>
       <span><kbd class="font-mono text-[var(--ink-secondary)]">Esc</kbd> Close</span>
     </div>
-    <span class="font-mono">Cursor Quick Open</span>
+    <span class="font-mono text-[var(--accent)]/85">Cursor Quick Open</span>
   </div>
 </dialog>
 
@@ -233,7 +231,7 @@ const commands: PaletteCommand[] = [
       items.forEach((item) => {
         const isCurrent = visible[activeIndex] === item;
         item.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
-        item.classList.toggle('bg-[var(--brand-blue-soft)]', isCurrent);
+        item.classList.toggle('bg-[var(--accent-soft)]', isCurrent);
       });
 
       visible[activeIndex]?.scrollIntoView({ block: 'nearest' });
@@ -266,12 +264,12 @@ const commands: PaletteCommand[] = [
       const payload = item.getAttribute('data-payload') || '';
       dialog.close('selected');
 
-      if (action === 'toggle-scheme') {
-        window.__cursorSite?.toggleColorScheme?.();
+      if (action === 'toggle-preview') {
+        window.__cursorSite?.toggleAppPreviewScheme?.();
       } else if (action === 'shot-tab') {
         window.__selectShotTab?.(payload);
-        const showcase = document.querySelector('[aria-label="Cursor app screenshots"]');
-        showcase?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const showcase = document.getElementById('workspace');
+        showcase?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else if (action === 'copy') {
         navigator.clipboard?.writeText(payload);
       } else if (action === 'external') {

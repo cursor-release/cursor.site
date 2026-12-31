@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
-import HeroShowcase from '../components/HeroShowcase.astro';
-import EcosystemStrips from '../components/EcosystemStrips.astro';
-import EditorialStories from '../components/EditorialStories.astro';
-import BuiltWithCare from '../components/BuiltWithCare.astro';
-import OpenFooter from '../components/OpenFooter.astro';
+import RudusHero from '../components/RudusHero.astro';
+import RudusShowcase from '../components/RudusShowcase.astro';
+import RudusMetrics from '../components/RudusMetrics.astro';
+import RudusFeatureTabs from '../components/RudusFeatureTabs.astro';
+import RudusSpecsAndShortcuts from '../components/RudusSpecsAndShortcuts.astro';
+import RudusFooter from '../components/RudusFooter.astro';
 import CommandPalette from '../components/CommandPalette.astro';
 import { fetchReleases } from '../data/site';
 
@@ -14,37 +15,16 @@ const latestRelease = releases[0];
 ---
 
 <BaseLayout latestRelease={latestRelease} canonicalPath="/">
-  <div class="relative overflow-hidden">
-    <!-- Seamless top-edge atmospheric sky spanning behind transparent navbar + hero + emerging macOS window -->
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-[980px] select-none" aria-hidden="true">
-      <img
-        src="/images/sky-daylight.jpg"
-        alt=""
-        width="1920"
-        height="1080"
-        fetchpriority="high"
-        class="sky-layer-light h-full w-full object-cover object-top"
-      />
-      <img
-        src="/images/sky-dusk.jpg"
-        alt=""
-        width="1920"
-        height="1080"
-        fetchpriority="high"
-        class="sky-layer-dark h-full w-full object-cover object-top"
-      />
-      <div class="sky-fade-overlay absolute inset-0"></div>
-    </div>
-
-    <Navbar latestRelease={latestRelease} currentPath="/" />
-    <HeroShowcase latestRelease={latestRelease} />
-  </div>
+  <Navbar latestRelease={latestRelease} currentPath="/" />
 
   <main id="main-content">
-    <EcosystemStrips />
-    <EditorialStories />
-    <BuiltWithCare latestRelease={latestRelease} />
+    <RudusHero latestRelease={latestRelease} />
+    <RudusShowcase />
+    <RudusMetrics latestRelease={latestRelease} />
+    <RudusFeatureTabs />
+    <RudusSpecsAndShortcuts latestRelease={latestRelease} />
   </main>
-  <OpenFooter latestRelease={latestRelease} />
+
+  <RudusFooter latestRelease={latestRelease} />
   <CommandPalette latestRelease={latestRelease} />
 </BaseLayout>

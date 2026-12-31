@@ -1,0 +1,266 @@
+---
+interface FeatureTab {
+  id: string;
+  title: string;
+  summary: string;
+  badge: string;
+  darkSrc: string;
+  lightSrc: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+const featureTabs: FeatureTab[] = [
+  {
+    id: 'shiki',
+    title: 'Incremental Shiki highlighting',
+    summary:
+      '37 languages rendered on native AppKit text views with Vitesse defaults and zero background webviews.',
+    badge: 'ShikiSwift · 37 languages',
+    darkSrc: '/images/screenshots/shiki-grid-dark.png',
+    lightSrc: '/images/screenshots/shiki-grid-light.png',
+    alt: 'Real Cursor AppKit screenshot grid showing Vitesse syntax highlighting across Swift, Python, Rust, Vue, JSON, CSS, Markdown, and Git Diff',
+    width: 1952,
+    height: 1458,
+  },
+  {
+    id: 'symbols',
+    title: 'Workspace symbol navigation',
+    summary:
+      'Press ⌘T or type # in Quick Open to fuzzy-jump across structs, methods, and files in a frosted Liquid Glass sheet.',
+    badge: '⌘P Quick Open · ⌘T Symbols',
+    darkSrc: '/images/screenshots/symbols-dark.png',
+    lightSrc: '/images/screenshots/symbols-light.png',
+    alt: 'Real Cursor macOS screenshot of the Workspace Symbol Search overlay showing #User matches',
+    width: 1020,
+    height: 658,
+  },
+  {
+    id: 'lsp',
+    title: 'LSP Mode & Marketplace',
+    summary:
+      '6 built-in language servers plus one-click Marketplace packages for YAML, JSON, HTML, CSS, Dockerfile, and Bash.',
+    badge: 'Settings › Language Servers',
+    darkSrc: '/images/screenshots/lsp-dark.png',
+    lightSrc: '/images/screenshots/lsp-light.png',
+    alt: 'Real Cursor Settings window showing Language Servers and LSP Marketplace packages',
+    width: 830,
+    height: 706,
+  },
+  {
+    id: 'themes',
+    title: 'Adaptive Light & Dark themes',
+    summary:
+      '10 adaptive Light/Dark themes that track macOS automatically, plus 65 bundled Shiki themes and custom font sizing.',
+    badge: 'Settings › Fonts & Colors',
+    darkSrc: '/images/screenshots/themes-dark.png',
+    lightSrc: '/images/screenshots/themes-light.png',
+    alt: 'Real Cursor Settings window showing Fonts & Colors with Vitesse and bundled Shiki themes',
+    width: 830,
+    height: 706,
+  },
+  {
+    id: 'glass-cli',
+    title: 'Liquid Glass & cursor CLI',
+    summary:
+      'Native macOS 26 Liquid Glass toggle, Sparkle signed updates, and one-click cursor . shell command installation.',
+    badge: 'Settings › General',
+    darkSrc: '/images/screenshots/general-dark.png',
+    lightSrc: '/images/screenshots/general-light.png',
+    alt: 'Real Cursor Settings General window showing Appearance, Liquid Glass, and cursor CLI installation',
+    width: 830,
+    height: 706,
+  },
+];
+---
+
+<section id="features" aria-labelledby="features-heading" class="section-rule scroll-mt-20 py-20 sm:py-28">
+  <span class="grid-node top-0 left-[33.3333%] hidden md:block" aria-hidden="true"></span>
+  <span class="grid-node-emerald top-0 left-[66.6667%] hidden md:block" aria-hidden="true"></span>
+
+  <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
+    <!-- Left-aligned header mirroring rudus-05.png -->
+    <div class="max-w-[640px]">
+      <h2
+        id="features-heading"
+        class="font-display text-[clamp(1.85rem,3.4vw,2.55rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[#f5f4f0]"
+      >
+        From open folder to commit
+      </h2>
+      <p class="mt-3.5 text-[15.5px] leading-[1.6] text-[var(--ink-secondary)]">
+        Inspect symbols, connect language servers, switch palettes, and launch from your terminal —
+        all inside native macOS windows.
+      </p>
+    </div>
+
+    <!-- Rudus split architecture: 4-col vertical left rail + 8-col real screenshot stage -->
+    <div class="mt-10 grid grid-cols-1 border border-white/[0.08] bg-[#141312] lg:grid-cols-12">
+      <!-- Left vertical tab rail -->
+      <div
+        role="tablist"
+        aria-label="Cursor capabilities"
+        aria-orientation="vertical"
+        class="flex flex-col divide-y divide-white/[0.07] border-b border-white/[0.08] lg:col-span-4 lg:border-r lg:border-b-0"
+      >
+        {
+          featureTabs.map((item, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`feat-tab-${item.id}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls={`feat-panel-${item.id}`}
+              data-feature-tab={item.id}
+              data-feature-badge={item.badge}
+              class:list={[
+                'group relative flex-1 cursor-pointer px-6 py-6 text-left transition-colors sm:px-7 sm:py-7',
+                idx === 0
+                  ? 'bg-[#1e1d1b] text-[#f5f4f0]'
+                  : 'bg-transparent text-white/[0.28] hover:bg-white/[0.025] hover:text-white/[0.68]',
+              ]}
+            >
+              <!-- Signature Rudus 5x5 emerald corner indicator on active tab -->
+              <span
+                data-feature-pip
+                aria-hidden="true"
+                class:list={[
+                  'pointer-events-none absolute top-0 left-0 h-[5px] w-[5px] bg-[var(--accent)] transition-opacity',
+                  idx === 0 ? 'opacity-100' : 'opacity-0',
+                ]}
+              />
+
+              <span class="block font-display text-[18px] font-medium leading-[1.25] tracking-[-0.02em]">
+                {item.title}
+              </span>
+              <span
+                data-feature-desc
+                class:list={[
+                  'mt-2 block text-[13.5px] leading-[1.55] transition-colors',
+                  idx === 0 ? 'text-[var(--ink-secondary)]' : 'text-white/[0.22] group-hover:text-white/[0.48]',
+                ]}
+              >
+                {item.summary}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Right real Cursor.app screenshot stage -->
+      <div class="relative flex flex-col justify-between bg-[#161514] lg:col-span-8">
+        <!-- Stage top meta strip -->
+        <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-3">
+          <div class="flex items-center gap-2 font-mono text-[11.5px] text-[var(--ink-secondary)]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+            <span id="feature-stage-badge">{featureTabs[0].badge}</span>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Feature screenshot appearance"
+            class="inline-flex items-center rounded-[6px] border border-white/[0.08] bg-[#131211] p-0.5 text-[11px]"
+          >
+            <button
+              type="button"
+              data-preview-scheme="dark"
+              data-active="true"
+              aria-pressed="true"
+              class="cursor-pointer rounded-[4px] px-2 py-0.5 font-medium text-[var(--ink-secondary)] transition-colors data-[active=true]:bg-[#272623] data-[active=true]:text-[#f5f4f0]"
+            >
+              Dark
+            </button>
+            <button
+              type="button"
+              data-preview-scheme="light"
+              data-active="false"
+              aria-pressed="false"
+              class="cursor-pointer rounded-[4px] px-2 py-0.5 font-medium text-[var(--ink-secondary)] transition-colors data-[active=true]:bg-[#e8e7e4] data-[active=true]:text-[#131211]"
+            >
+              Light
+            </button>
+          </div>
+        </div>
+
+        <!-- Screenshot display container -->
+        <div class="flex flex-1 items-center justify-center p-5 sm:p-8 lg:min-h-[540px] lg:p-10">
+          {
+            featureTabs.map((item, idx) => (
+              <div
+                id={`feat-panel-${item.id}`}
+                role="tabpanel"
+                aria-labelledby={`feat-tab-${item.id}`}
+                data-feature-panel={item.id}
+                hidden={idx !== 0}
+                class="flex w-full items-center justify-center"
+              >
+                <img
+                  src={item.darkSrc}
+                  data-app-shot
+                  data-dark-src={item.darkSrc}
+                  data-light-src={item.lightSrc}
+                  alt={item.alt}
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="max-h-[520px] w-auto max-w-full rounded-[10px] border border-white/[0.09] object-contain shadow-[0_24px_64px_rgba(0,0,0,0.6)]"
+                />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const tabs = Array.from(document.querySelectorAll('[data-feature-tab]'));
+    const panels = Array.from(document.querySelectorAll('[data-feature-panel]'));
+    const badgeEl = document.getElementById('feature-stage-badge');
+
+    if (!tabs.length || !panels.length) return;
+
+    function selectFeatureTab(id) {
+      const target = tabs.find((btn) => btn.getAttribute('data-feature-tab') === id);
+      if (!target) return;
+
+      tabs.forEach((btn) => {
+        const active = btn === target;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.classList.toggle('bg-[#1e1d1b]', active);
+        btn.classList.toggle('text-[#f5f4f0]', active);
+        btn.classList.toggle('bg-transparent', !active);
+        btn.classList.toggle('text-white/[0.28]', !active);
+
+        const pip = btn.querySelector('[data-feature-pip]');
+        if (pip) {
+          pip.classList.toggle('opacity-100', active);
+          pip.classList.toggle('opacity-0', !active);
+        }
+
+        const desc = btn.querySelector('[data-feature-desc]');
+        if (desc) {
+          desc.classList.toggle('text-[var(--ink-secondary)]', active);
+          desc.classList.toggle('text-white/[0.22]', !active);
+        }
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-feature-panel') !== id;
+      });
+
+      if (badgeEl) badgeEl.textContent = target.getAttribute('data-feature-badge') || '';
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectFeatureTab(btn.getAttribute('data-feature-tab') || 'shiki');
+      });
+    });
+
+    window.__selectFeatureTab = selectFeatureTab;
+  })();
+</script>

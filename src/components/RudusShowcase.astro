@@ -1,0 +1,244 @@
+---
+interface ShowcaseTab {
+  id: string;
+  label: string;
+  fileHint: string;
+  caption: string;
+  darkSrc: string;
+  lightSrc: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+const tabs: ShowcaseTab[] = [
+  {
+    id: 'hero',
+    label: 'Router.swift',
+    fileHint: 'Swift · Vitesse',
+    caption: 'Real Cursor.app window — Catppuccin file tree, AppKit text view, indent guides, and minimap.',
+    darkSrc: '/images/screenshots/hero-dark.png',
+    lightSrc: '/images/screenshots/hero-light.png',
+    alt: 'Real screenshot of Cursor on macOS editing Router.swift with Catppuccin file icons, Vitesse syntax highlighting, and minimap',
+    width: 1180,
+    height: 760,
+  },
+  {
+    id: 'glass',
+    label: 'GlassCard.swift',
+    fileHint: 'Liquid Glass · Blame',
+    caption: 'macOS 26 Liquid Glass materials paired with inline Git Line Blame and semantic syntax tokens.',
+    darkSrc: '/images/screenshots/glass-dark.png',
+    lightSrc: '/images/screenshots/glass-light.png',
+    alt: 'Real screenshot of Cursor on macOS editing GlassCard.swift with Liquid Glass chrome and inline Git Line Blame',
+    width: 1180,
+    height: 760,
+  },
+  {
+    id: 'typescript',
+    label: 'client.ts',
+    fileHint: 'TypeScript · Shiki',
+    caption: 'Offline ShikiSwift incremental TextMate grammars highlight TypeScript, TSX, Rust, Go, and 33 more languages.',
+    darkSrc: '/images/screenshots/typescript-dark.png',
+    lightSrc: '/images/screenshots/typescript-light.png',
+    alt: 'Real screenshot of Cursor on macOS editing client.ts with offline Shiki TypeScript syntax highlighting',
+    width: 1180,
+    height: 760,
+  },
+  {
+    id: 'readme',
+    label: 'README.md',
+    fileHint: 'Markdown · Embedded',
+    caption: 'Markdown editing with embedded language highlighting inside fenced code blocks and live ⇧⌘V preview.',
+    darkSrc: '/images/screenshots/readme-dark.png',
+    lightSrc: '/images/screenshots/readme-light.png',
+    alt: 'Real screenshot of Cursor on macOS editing README.md with syntax-highlighted Swift code blocks',
+    width: 1180,
+    height: 760,
+  },
+  {
+    id: 'symbols',
+    label: '#User Symbols',
+    fileHint: '⌘T Workspace',
+    caption: 'Press ⌘T or type # in Quick Open to jump directly to structs, functions, and declarations across your folder.',
+    darkSrc: '/images/screenshots/symbols-dark.png',
+    lightSrc: '/images/screenshots/symbols-light.png',
+    alt: 'Real screenshot of Cursor on macOS showing the frosted glass Workspace Symbol Search overlay for #User',
+    width: 1020,
+    height: 658,
+  },
+];
+---
+
+<section id="workspace" aria-label="Cursor app screenshots" class="section-rule scroll-mt-20 py-20 sm:py-28">
+  <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
+    <!-- Centered Rudus-style section header (mirrors rudus-02.png) -->
+    <div class="mx-auto max-w-[680px] text-center">
+      <h2 class="font-display text-[clamp(1.9rem,3.6vw,2.65rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[#f5f4f0]">
+        Native Liquid Glass workspace
+      </h2>
+      <p class="mt-3.5 text-[15.5px] leading-[1.6] text-[var(--ink-secondary)] sm:text-[16.5px]">
+        Unretouched macOS captures of Cursor.app — SwiftUI chrome, AppKit text engine, and offline Shiki highlighting.
+      </p>
+    </div>
+
+    <!-- Full-width architectural showcase frame -->
+    <div class="mt-10 overflow-hidden rounded-[12px] border border-white/[0.09] bg-[#171615] shadow-[0_32px_90px_rgba(0,0,0,0.65)] sm:mt-12">
+      <!-- Top architectural toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] bg-[#1b1a18] px-3 py-2.5 sm:px-4">
+        <div
+          role="tablist"
+          aria-label="Workspace screenshots"
+          class="snap-scroller flex items-center gap-1"
+        >
+          {
+            tabs.map((tab, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`shot-tab-${tab.id}`}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-controls={`shot-panel-${tab.id}`}
+                data-shot-tab={tab.id}
+                data-shot-caption={tab.caption}
+                data-shot-hint={tab.fileHint}
+                class:list={[
+                  'shrink-0 cursor-pointer snap-start rounded-[6px] px-3 py-1.5 font-mono text-[12px] transition-colors',
+                  idx === 0
+                    ? 'bg-white/[0.09] text-[#f5f4f0]'
+                    : 'text-[var(--ink-secondary)] hover:bg-white/[0.04] hover:text-[var(--ink-primary)]',
+                ]}
+              >
+                {tab.label}
+              </button>
+            ))
+          }
+        </div>
+
+        <!-- Real Cursor.app Dark / Light screenshot appearance switcher -->
+        <div class="flex items-center gap-2.5">
+          <span
+            id="shot-file-hint"
+            class="hidden font-mono text-[11px] text-[var(--ink-tertiary)] lg:inline"
+          >
+            {tabs[0].fileHint}
+          </span>
+
+          <div
+            role="group"
+            aria-label="App screenshot appearance"
+            class="inline-flex items-center rounded-[7px] border border-white/[0.09] bg-[#131211] p-0.5 text-[11.5px]"
+          >
+            <button
+              type="button"
+              data-preview-scheme="dark"
+              data-active="true"
+              aria-pressed="true"
+              class="cursor-pointer rounded-[5px] px-2.5 py-1 font-medium text-[var(--ink-secondary)] transition-colors data-[active=true]:bg-[#272623] data-[active=true]:text-[#f5f4f0]"
+            >
+              Dark
+            </button>
+            <button
+              type="button"
+              data-preview-scheme="light"
+              data-active="false"
+              aria-pressed="false"
+              class="cursor-pointer rounded-[5px] px-2.5 py-1 font-medium text-[var(--ink-secondary)] transition-colors data-[active=true]:bg-[#e8e7e4] data-[active=true]:text-[#131211]"
+            >
+              Light
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Cursor.app screenshot stage -->
+      <div class="relative bg-[#141312] p-3 sm:p-5 lg:p-7">
+        <div class="mx-auto max-w-[1160px]">
+          {
+            tabs.map((tab, idx) => (
+              <div
+                id={`shot-panel-${tab.id}`}
+                role="tabpanel"
+                aria-labelledby={`shot-tab-${tab.id}`}
+                data-shot-panel={tab.id}
+                hidden={idx !== 0}
+                class="flex items-center justify-center"
+              >
+                <img
+                  src={tab.darkSrc}
+                  data-app-shot
+                  data-dark-src={tab.darkSrc}
+                  data-light-src={tab.lightSrc}
+                  alt={tab.alt}
+                  width={tab.width}
+                  height={tab.height}
+                  fetchpriority={idx === 0 ? 'high' : 'low'}
+                  loading={idx === 0 ? undefined : 'lazy'}
+                  decoding="async"
+                  class="max-h-[700px] w-full rounded-[10px] border border-white/[0.08] object-contain shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
+                />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Rudus-inspired monochrome bottom telemetry bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] bg-[#181716] px-4 py-2.5 font-mono text-[11px] text-[var(--ink-tertiary)]">
+        <div class="flex items-center gap-2">
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+          <span class="text-[var(--ink-secondary)]">native arm64</span>
+          <span class="hidden text-white/20 sm:inline">·</span>
+          <span id="shot-caption" class="hidden text-[var(--ink-secondary)] sm:inline">
+            {tabs[0].caption}
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 text-[11px]">
+          <span>⌘P Quick Open</span>
+          <span class="text-white/20">·</span>
+          <span>⌘T Symbols</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const tabButtons = Array.from(document.querySelectorAll('[data-shot-tab]'));
+    const panels = Array.from(document.querySelectorAll('[data-shot-panel]'));
+    const captionEl = document.getElementById('shot-caption');
+    const hintEl = document.getElementById('shot-file-hint');
+
+    if (!tabButtons.length || !panels.length) return;
+
+    function selectShotTab(id) {
+      const match = tabButtons.find((btn) => btn.getAttribute('data-shot-tab') === id);
+      if (!match) return;
+
+      tabButtons.forEach((btn) => {
+        const active = btn === match;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.classList.toggle('bg-white/[0.09]', active);
+        btn.classList.toggle('text-[#f5f4f0]', active);
+        btn.classList.toggle('text-[var(--ink-secondary)]', !active);
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-shot-panel') !== id;
+      });
+
+      if (captionEl) captionEl.textContent = match.getAttribute('data-shot-caption') || '';
+      if (hintEl) hintEl.textContent = match.getAttribute('data-shot-hint') || '';
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectShotTab(btn.getAttribute('data-shot-tab') || 'hero');
+      });
+    });
+
+    window.__selectShotTab = selectShotTab;
+  })();
+</script>

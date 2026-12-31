@@ -1,0 +1,278 @@
+---
+import { OPEN_SOURCE_CREDITS } from '../data/features';
+import { SITE, type ReleaseInfo } from '../data/site';
+
+interface Props {
+  latestRelease: ReleaseInfo;
+}
+
+const { latestRelease } = Astro.props;
+---
+
+<footer class="section-rule relative overflow-hidden pt-16 pb-10 sm:pt-20 sm:pb-12">
+  <span class="grid-node top-0 left-[33.3333%] hidden md:block" aria-hidden="true"></span>
+  <span class="grid-node top-0 left-[66.6667%] hidden md:block" aria-hidden="true"></span>
+
+  <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
+    <!-- Top row mirroring rudus-06.png: left 2-line tagline, right single-row links -->
+    <div class="flex flex-col justify-between gap-8 md:flex-row md:items-start">
+      <p class="max-w-[340px] font-display text-[20px] font-medium leading-[1.3] tracking-[-0.025em] text-[#ecebe8] sm:text-[22px]">
+        Native macOS code editing<br />
+        built with SwiftUI and AppKit.
+      </p>
+
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[13.5px] text-[var(--ink-secondary)]">
+        <a href="/#workspace" class="transition-colors hover:text-[var(--ink-primary)]">
+          Workspace
+        </a>
+        <a href="/#features" class="transition-colors hover:text-[var(--ink-primary)]">
+          Features
+        </a>
+        <a href="/#shortcuts" class="transition-colors hover:text-[var(--ink-primary)]">
+          Shortcuts
+        </a>
+        <a href="/releases" class="transition-colors hover:text-[var(--ink-primary)]">
+          Releases
+        </a>
+        <a
+          href={SITE.releasesUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-[var(--ink-primary)]"
+        >
+          GitHub
+        </a>
+        <a
+          href={SITE.lspMarketplaceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-[var(--ink-primary)]"
+        >
+          LSP Marketplace
+        </a>
+        <a
+          href={latestRelease.appcastUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-[var(--ink-primary)]"
+        >
+          Appcast
+        </a>
+      </nav>
+    </div>
+
+    <!-- Centerpiece: Giant full-width Rudus-style halftone + ASCII 'Cursor' wordmark -->
+    <div class="relative mt-14 select-none sm:mt-20">
+      <canvas
+        id="footer-ascii-wordmark"
+        role="img"
+        aria-label="Cursor"
+        class="block h-[160px] w-full sm:h-[250px] lg:h-[320px]"
+      ></canvas>
+    </div>
+
+    <!-- Bottom bar: open-source credits left, copyright right -->
+    <div class="mt-8 flex flex-col justify-between gap-4 border-t border-white/[0.06] pt-6 text-[12px] text-[var(--ink-tertiary)] sm:flex-row sm:items-center">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-white/30">
+          Built with
+        </span>
+        {
+          OPEN_SOURCE_CREDITS.map((credit, idx) => (
+            <>
+              <a
+                href={credit.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="transition-colors hover:text-[var(--ink-primary)]"
+              >
+                {credit.name}
+              </a>
+              {idx < OPEN_SOURCE_CREDITS.length - 1 && (
+                <span class="text-white/15" aria-hidden="true">·</span>
+              )}
+            </>
+          ))
+        }
+      </div>
+
+      <p class="shrink-0 font-mono text-[11.5px] text-[var(--ink-tertiary)]">
+        © 2026 Elone Hoo · {SITE.license}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  (function () {
+    const canvas = document.getElementById('footer-ascii-wordmark');
+    if (!(canvas instanceof HTMLCanvasElement)) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pointer = { x: -9999, y: -9999, active: false };
+    const asciiPool = ['/', '\\', '#', '%', '=', '+', ':', '&', 'X', '@', '*'];
+
+    function hash(x, y) {
+      const n = Math.sin(x * 91.7 + y * 247.3) * 43758.5453;
+      return n - Math.floor(n);
+    }
+
+    function drawWordmark() {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.floor(rect.width);
+      const height = Math.floor(rect.height);
+
+      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      // Grid density tuned for crisp Rudus halftone + ASCII legibility
+      const stepX = width < 640 ? 4.2 : 5.8;
+      const stepY = width < 640 ? 5.6 : 7.4;
+      const cols = Math.floor(width / stepX);
+      const rows = Math.floor(height / stepY);
+      if (cols <= 0 || rows <= 0) return;
+
+      // Rasterize geometric cursor arrow emblem + full-width bold 'Cursor' wordmark
+      const off = document.createElement('canvas');
+      off.width = cols;
+      off.height = rows;
+      const octx = off.getContext('2d', { willReadFrequently: true });
+      if (!octx) return;
+
+      octx.clearRect(0, 0, cols, rows);
+      octx.fillStyle = '#ffffff';
+
+      // Left architectural cursor chevron mark (mirrors Rudus's geometric emblem on left of footer)
+      const markSize = Math.min(rows * 0.92, cols * 0.24);
+      const markX = cols * 0.008;
+      const markY = (rows - markSize) * 0.5;
+
+      octx.save();
+      octx.beginPath();
+      octx.moveTo(markX + markSize * 0.14, markY + markSize * 0.04);
+      octx.lineTo(markX + markSize * 0.94, markY + markSize * 0.42);
+      octx.lineTo(markX + markSize * 0.56, markY + markSize * 0.56);
+      octx.lineTo(markX + markSize * 0.88, markY + markSize * 0.88);
+      octx.lineTo(markX + markSize * 0.72, markY + markSize * 0.98);
+      octx.lineTo(markX + markSize * 0.41, markY + markSize * 0.65);
+      octx.lineTo(markX + markSize * 0.27, markY + markSize * 0.95);
+      octx.closePath();
+      octx.fill();
+      octx.restore();
+
+      // Right giant 'Cursor' wordmark scaled to fill full container width like rudus-06.png
+      const textStartX = markX + markSize * 1.18;
+      const availableW = cols - textStartX - cols * 0.006;
+      const fontFamily = '"Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, sans-serif';
+      const baseSize = rows * 1.02;
+      octx.font = `600 ${baseSize.toFixed(1)}px ${fontFamily}`;
+      const rawW = octx.measureText('Cursor').width;
+      const scaleX = rawW > 0 ? Math.min(1.22, availableW / rawW) : 1;
+      const scaleY = scaleX < 1 ? scaleX : 1;
+
+      octx.save();
+      octx.translate(textStartX, rows * 0.55);
+      octx.scale(scaleX, scaleY);
+      octx.textBaseline = 'middle';
+      octx.fillText('Cursor', 0, 0);
+      octx.restore();
+
+      const pixels = octx.getImageData(0, 0, cols, rows).data;
+
+      ctx.font = `500 ${Math.max(6.5, stepY * 0.94).toFixed(1)}px "Geist Mono Variable", "Geist Mono", ui-monospace, monospace`;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+
+      for (let r = 0; r < rows; r++) {
+        const ny = r / rows;
+        const py = r * stepY + stepY * 0.5;
+
+        for (let c = 0; c < cols; c++) {
+          const alpha = pixels[(r * cols + c) * 4 + 3];
+          if (alpha < 90) continue;
+
+          const nx = c / cols;
+          const px = c * stepX + stepX * 0.5;
+          const n = hash(c, r);
+
+          // Diagonal luminance sweep: bottom-left bright ASCII -> upper-right architectural dot matrix
+          const diag = (1 - nx) * 0.36 + ny * 0.82;
+          let hoverBoost = 0;
+
+          if (pointer.active && !prefersReduced) {
+            const dist = Math.hypot(px - pointer.x, py - pointer.y);
+            if (dist < 140) {
+              hoverBoost = (1 - dist / 140) * 0.45;
+            }
+          }
+
+          const energy = diag + hoverBoost;
+
+          if (energy > 0.68) {
+            // Crisp Rudus ASCII glyph zone
+            const ch = asciiPool[Math.floor(n * asciiPool.length)];
+            const lum = Math.min(0.95, 0.42 + (energy - 0.68) * 1.25);
+            if (hoverBoost > 0.25 && n > 0.55) {
+              ctx.fillStyle = `rgba(99, 210, 151, ${Math.min(0.95, lum + 0.15).toFixed(3)})`;
+            } else {
+              ctx.fillStyle = `rgba(238, 237, 233, ${lum.toFixed(3)})`;
+            }
+            ctx.fillText(ch, px, py);
+          } else {
+            // Delicate halftone dot matrix zone
+            const dotAlpha = Math.min(0.42, 0.18 + energy * 0.3);
+            const dotSize = width < 640 ? 1.5 : 1.9;
+            ctx.fillStyle = `rgba(228, 226, 221, ${dotAlpha.toFixed(3)})`;
+            ctx.fillRect(px - dotSize * 0.5, py - dotSize * 0.5, dotSize, dotSize);
+          }
+        }
+      }
+    }
+
+    drawWordmark();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(drawWordmark);
+    }
+
+    let resizeTimer = 0;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(drawWordmark, 90);
+    });
+
+    if (!prefersReduced) {
+      let pending = false;
+      const schedule = () => {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(() => {
+          pending = false;
+          drawWordmark();
+        });
+      };
+
+      canvas.addEventListener('pointermove', (event) => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = event.clientX - rect.left;
+        pointer.y = event.clientY - rect.top;
+        pointer.active = true;
+        schedule();
+      });
+
+      canvas.addEventListener('pointerleave', () => {
+        pointer.active = false;
+        schedule();
+      });
+    }
+  })();
+</script>
